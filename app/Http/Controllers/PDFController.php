@@ -31,7 +31,7 @@ class PDFController extends Controller
         $data = Personnel::where('ppr', $ppr)->first();
     if($data->grade->libelle == 'PA'){
         // Chemin du PDF existant
-        $pdfExist = public_path('storage/pdf/pdf_pa.pdf');
+        $pdfExist = storage_path('app/public/pdf/pdf_pa.pdf');
 
         // Charger le PDF existant
         $pdf = new Fpdi();
@@ -50,7 +50,7 @@ class PDFController extends Controller
 
         // Enregistrer le PDF modifié
         $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = public_path("storage/pdf/{pdf_pa.pdf}");
+        $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
         $pdf->Output($cheminFichier, 'F');
 
         // Proposer le téléchargement du PDF modifié
@@ -61,7 +61,7 @@ class PDFController extends Controller
     
     if($data->grade->libelle == 'PH'){
         // Chemin du PDF existant
-        $pdfExist = public_path('storage/pdf/pdf_ph.pdf');
+        $pdfExist = storage_path('app/public/pdf/pdf_ph.pdf');
 
         // Charger le PDF existant
         $pdf = new Fpdi();
@@ -80,7 +80,7 @@ class PDFController extends Controller
 
         // Enregistrer le PDF modifié
         $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = public_path("storage/pdf/{pdf_ph.pdf}");
+        $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
         $pdf->Output($cheminFichier, 'F');
 
         // Proposer le téléchargement du PDF modifié
@@ -91,8 +91,7 @@ class PDFController extends Controller
 
     if($data->grade->libelle == 'PES'){
         // Chemin du PDF existant
-        $pdfExist = public_path('storage/pdf/pdf_pes.pdf');
-
+        $pdfExist = storage_path('app/public/pdf/pdf_pes.pdf');
         // Charger le PDF existant
         $pdf = new Fpdi();
         $pdf->setSourceFile($pdfExist);
@@ -110,7 +109,7 @@ class PDFController extends Controller
 
         // Enregistrer le PDF modifié
         $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = public_path("storage/pdf/{pdf_pes.pdf}");
+        $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
         $pdf->Output($cheminFichier, 'F');
 
         // Proposer le téléchargement du PDF modifié

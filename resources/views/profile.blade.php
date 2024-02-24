@@ -12,15 +12,16 @@
 </head>
 
 <body>
-    @if(session('pers'))
-    {{ session('pers')->attribut }}
-@endif
+    @if (session('pers'))
+        {{ session('pers')->attribut }}
+    @endif
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="#"><img src="https://estbm.ac.ma/web/img/logo.png" alt="Logo"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -32,7 +33,8 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a></li>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            </li>
                             <li><a class="dropdown-item" href="#">مجلس الجامعة</a></li>
                             <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
@@ -44,7 +46,7 @@
                         <a class="nav-link" href="#"><i class="fas fa-user"></i></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{route('logout')}}"><i class="fas fa-sign-out-alt"></i></a>
+                        <a class="nav-link" href="{{ route('logout') }}"><i class="fas fa-sign-out-alt"></i></a>
                     </li>
                 </ul>
             </div>
@@ -53,35 +55,53 @@
     <!-- End Navbar -->
 
     <!-- Content -->
-    <div class="container mt-4">
-        <div class="row justify-content-center">
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">Teacher's Profile</h5>
+    <div class="container bootstrap snippets bootdey">
+        <div class="col-md-8">
+            <div class="panel panel-white profile-widget panel-shadow">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="image-container bg2">
+                            <?php
+if ($pers->sexe == 'M') {
+    ?>
+                            <img src="https://static.vecteezy.com/system/resources/previews/024/183/502/original/male-avatar-portrait-of-a-young-man-with-a-beard-illustration-of-male-character-in-modern-color-style-vector.jpg"
+                                class="avatar" alt="avatar">
+                            <?php
+} elseif ($pers->sexe == 'F') {
+    ?>
+                            <img src="https://www.svgrepo.com/show/382099/female-avatar-girl-face-woman-user-2.svg"
+                                class="avatar" alt="avatar">
+                            <?php
+}
+?>
+
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item"><strong>Nom:</strong> {{$pers->nom}} </li>
-                            <li class="list-group-item"><strong>Prénom:</strong> {{$pers->prenom}}</li>
-                            <li class="list-group-item"><strong>PPR:</strong> {{$pers->ppr}}</li>
-                            <li class="list-group-item"><strong>Email:</strong> {{$pers->email}}</li>
-                            <li class="list-group-item"><strong>Département:</strong> {{$pers->dep->libelle}}</li>
-                            <li class="list-group-item"><strong>Spécialité:</strong> {{$pers->specialite->libelle}}</li>
-                            <li class="list-group-item"><strong>Grade:</strong> {{$pers->grade->libelle}}</li>
-                            <li class="list-group-item"><strong>Date de Naissance:</strong> {{$pers->datenaisf}}</li>
-                        </ul>
+                    <div class="col-sm-12">
+                        <div class="details">
+                            <h4>{{ $pers->prenom }} {{ $pers->nom }} <i class="fa fa-sheild"></i></h4>
+                            <div><strong>Grade:</strong> {{ $pers->grade->libelle }}</div>
+                            <div><strong>PPR:</strong> {{ $pers->ppr }}</div>
+                            <div><strong>Email:</strong> {{ $pers->email }}</div>
+                            <div><strong>Département:</strong> {{ $pers->dep->libelle }}, <strong>Spécialité:</strong>
+                                {{ $pers->specialite->libelle }}</div>
+                            <div class="mg-top-10">
+                                <strong>Date de Naissance:</strong> {{ $pers->datenaisf }}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <!-- End Content -->
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
 {{-- <!DOCTYPE html>
 <html lang="en">
@@ -124,10 +144,7 @@
             </div>
         </div>
     </header>
-    @if (
-        ($pers->id_grade == 1 && $dureedansest->diffInYears(now()) >= 2) ||
-            ($pers->grade == 'PH' && $dureedansest->diffInYears(now()) >= 1) ||
-            ($pers->grade == 'PES' && $dureedansest->diffInYears(now()) >= 1))
+    @if (($pers->id_grade == 1 && $dureedansest->diffInYears(now()) >= 2) || ($pers->grade == 'PH' && $dureedansest->diffInYears(now()) >= 1) || ($pers->grade == 'PES' && $dureedansest->diffInYears(now()) >= 1))
         <div class="container mt-5">
             <div class="row justify-content-center">
                 <div class="col-md-6">
