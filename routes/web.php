@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Controllers\profileController;
+use App\Http\Controllers\loginController;
+use App\Http\Controllers\administrationController;
+use App\Http\Controllers\testController;
+use App\Http\Controllers\PDFController;
+use App\Http\Controllers\ajoutDePersonnelController;
+use App\Http\Controllers\conseilEtablissementController;
+use App\Http\Controllers\listeEnAttenteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,7 +20,18 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/login', [loginController::class , 'show'])->name('showLogin');
+Route::post('/login', [loginController::class , 'login'])->name('login');
+Route::get('/profile', [profileController::class , 'index'])->name('profile');
+Route::get('/administration', [administrationController::class , 'showAll'])->name('administration');
+Route::post('/administration', [administrationController::class , 'store'])->name('store');
+Route::get('/', function () {return view('welcome');} )->name('welcome');
+Route::get('/test', [testController::class , 'index'])->name('test');
+Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
+Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
+Route::get('/logout', [loginController::class, 'logout'])->name('logout');
+Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->name('delete.data');
+Route::post('/update/{id}',  [administrationController::class , 'updateData'])->name('update.data');
+Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
+Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
+Route::get('/listeEnAttente', [listeEnAttenteController::class , 'show'])->name('listeEnAttente');

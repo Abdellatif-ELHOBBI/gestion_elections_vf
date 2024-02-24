@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Administration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="https://estbm.ac.ma/etudiant/src/img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{{ asset('css/listeEnAttenteStyle.css') }}">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="https://estbm.ac.ma/web/img/logo.png" alt="Logo"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Menu
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#">مجلس الجامعة</a></li>
+                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
+                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-user"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-sign-out-alt"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <div class="e-table">
+        <div class="table-responsive table-lg mt-3">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nom </th>
+                        <th class="max-width">Prénom</th>
+                        <th class="sortable">PPR</th>
+                        <th>Date de recrutement ESTBM</th>
+                        <th>Grade</th>
+                        <th>Date de recrutement Minister</th>
+                    </tr>
+                </thead>
+                {{-- @foreach ($datas as $data)     --}}
+                {{-- fetch data with condition of etat de la candidature --}}
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td class="text-nowrap align-middle">
+                            <span></span>
+                        </td>
+                        <td class="text-nowrap align-middle">
+                            <span></span>
+                        </td>
+                        <td class="align-middle"></td>
+                        <td class="align-middle"></td>
+                        <td class="align-middle"></td>
+                        
+                    </tr>
+                    </thead>
+                {{-- @endforeach --}}
+                </tbody>
+            </table>
+            {{-- <div class="d-flex justify-content-center">
+                {{ $datas->links('pagination::bootstrap-4') }}
+            </div> --}}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
