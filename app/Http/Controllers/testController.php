@@ -12,4 +12,5 @@ class testController extends Controller
         // Faire quelque chose avec les données de l'utilisateur
         return view('test',  ['pers' => $pers]);
         }
+        
 }
