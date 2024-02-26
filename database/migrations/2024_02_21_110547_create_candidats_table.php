@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom');
-            $table->string('ppr',7)->unique();
+            $table->string('ppr',7);
             $table->unsignedBigInteger('id_grade');
             $table->string('status');
             $table->date('date_rec_estbm');
