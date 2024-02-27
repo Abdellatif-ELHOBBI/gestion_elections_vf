@@ -62,31 +62,33 @@
                         <th>Date de recrutement ESTBM</th>
                         <th>Grade</th>
                         <th>Date de recrutement Minister</th>
+                        <th>Etat</th>
                     </tr>
                 </thead>
-                {{-- @foreach ($datas as $data)     --}}
+                @foreach ($datas as $data)    
                 {{-- fetch data with condition of etat de la candidature --}}
                 <tbody>
                     <tr>
-                        <td></td>
+                        <td>{{ $data->nom }}</td>
                         <td class="text-nowrap align-middle">
-                            <span></span>
+                            <span>{{ $data->prenom }}</span>
                         </td>
                         <td class="text-nowrap align-middle">
-                            <span></span>
+                            <span>{{ $data->ppr }}</span>
                         </td>
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
+                        <td class="align-middle">{{ $data->date_rec_estbm }}</td>
+                        <td class="align-middle">{{ $data->id_grade }}</td>
+                        <td class="align-middle">{{ $data->date_rec_minis }}</td>
+                        <td class="align-middle"><button>Etat</button></td>
                         
                     </tr>
                     </thead>
-                {{-- @endforeach --}}
+                @endforeach
                 </tbody>
             </table>
-            {{-- <div class="d-flex justify-content-center">
+            <div class="d-flex justify-content-center">
                 {{ $datas->links('pagination::bootstrap-4') }}
-            </div> --}}
+            </div>
         </div>
     </div>
 
