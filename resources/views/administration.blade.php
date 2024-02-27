@@ -33,9 +33,14 @@
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demamnde en attentes</a></li>
-                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                            <div class="notification">
+                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demamnde en attentes</a> <span class="badge">5</span></li>
+                        </div>
+                                
+                                
+                              
+                            {{-- <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
+                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li> --}}
                         </ul>
                     </li>
                 </ul>

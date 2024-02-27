@@ -37,7 +37,7 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="#">مجلس المؤسسة</a></li>
+                            {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
                             <li><a class="dropdown-item" href="#">مجلس الجامعة</a></li>
                             <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
@@ -73,8 +73,7 @@
                         <div class="row justify-content-center">
                             <div class="col-md-6">
                                 <h3 class="heading mb-4">Bonjour, {{ $pers->prenom }} {{ $pers->nom }}</h3>
-                                <p>Aprés avoir télecharger le fichier pdf vous devez la porter au secrétaire géneral de
-                                    l'EST BM.
+                                <p>Après avoir téléchargé le fichier PDF, assurez-vous de le remettre au secrétaire général de l'EST BM.
                                 </p>
                                 <p><img src="https://preview.colorlib.com/theme/bootstrap/contact-form-16/images/undraw-contact.svg"
                                         alt="Image" class="img-fluid"></p>
@@ -108,7 +107,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
-                                            <input type="submit" value="Send Message"
+                                            <input type="submit" value="Télécharger"
                                                 class="btn btn-primary rounded-0 py-2 px-4">
                                             <span class="submitting"></span>
                                         </div>
@@ -135,6 +134,8 @@
         integrity="sha512-euoFGowhlaLqXsPWQ48qSkBSCFs3DPRyiwVu3FjR96cMPx+Fr+gpWRhIafcHwqwCqWS42RZhIudOvEI+Ckf6MA=="
         data-cf-beacon='{"rayId":"859839d56947338d","version":"2024.2.1","token":"cd0b4b3a733644fc843ef0b185f98241"}'
         crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
