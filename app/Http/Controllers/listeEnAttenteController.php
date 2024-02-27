@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Candidat;
 use Illuminate\Http\Request;
 
 class listeEnAttenteController extends Controller
 {
     public function show()
     {
-        return view('listeEnAttente');
+        $datas = Candidat::paginate(10);
+        return view('listeEnAttente', ['datas' => $datas]);
     }
 }
