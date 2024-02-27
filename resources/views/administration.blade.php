@@ -34,11 +34,12 @@
                             <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a>
                             </li>
                             <div class="notification">
-                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demamnde en attentes</a> <span class="badge">5</span></li>
-                        </div>
-                                
-                                
-                              
+                                <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demamnde en
+                                        attentes</a> <span class="badge 1">5</span></li>
+                            </div>
+
+
+
                             {{-- <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li> --}}
                         </ul>
@@ -119,10 +120,11 @@
                                                     <td class="align-middle">{{ $data->etat }}</td> --}}
                                                     <td class="text-center align-middle">
                                                         <div class="btn-group align-top">
-                                                            <button class="btn btn-sm btn-outline-secondary badge" type="button" onclick="toggleEditForm()">
+                                                            <button class="btn btn-sm btn-outline-secondary badge"
+                                                                type="button" onclick="toggleEditForm()">
                                                                 Editer
                                                             </button>
-                                                            
+
 
                                                             <button class="btn btn-sm btn-outline-secondary badge"
                                                                 type="button"
@@ -145,143 +147,169 @@
                         </div>
                     </div>
                 </div>
-                <form class="form" method="POST" action="{{ route('update.data', ['id' => $data->id]) }}" novalidate>
-                    @csrf
-                    <div class="row">
-                        <div class="col">
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Nom</label>
-                                        <input class="form-control" type="text" name="nom" value="{{ $data->nom }}">
+                <div id="editFormContainer" style="display: none;">
+                    <form class="form" method="POST" action="{{ route('update.data', ['id' => $data->id]) }}"
+                        novalidate>
+                        @csrf
+                        <div class="row">
+                            <div class="col">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Nom</label>
+                                            <input class="form-control" type="text" name="nom"
+                                                value="{{ $data->nom }}">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Prenom</label>
+                                            <input class="form-control" type="text" name="prenom"
+                                                value="{{ $data->prenom }}">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Prenom</label>
-                                        <input class="form-control" type="text" name="prenom" value="{{ $data->prenom }}">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>ppr</label>
+                                            <input class="form-control" type="text" name="ppr"
+                                                value="{{ $data->ppr }}">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Status</label>
+                                            <input class="form-control" type="text" name="status"
+                                                value="{{ $data->status }}">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>ppr</label>
-                                        <input class="form-control" type="text" name="ppr" value="{{ $data->ppr }}">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="id-grade">Grade</label>
+                                            <select name="grade">
+                                                <option value="1" {{ $data->grade_id == 1 ? 'selected' : '' }}>PA
+                                                </option>
+                                                <option value="2" {{ $data->grade_id == 2 ? 'selected' : '' }}>PH
+                                                </option>
+                                                <option value="3" {{ $data->grade_id == 3 ? 'selected' : '' }}>
+                                                    PES</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="id-grade">Diplome</label>
+                                            <select name="diplome">
+                                                <option value="1" {{ $data->diplome_id == 1 ? 'selected' : '' }}>
+                                                    Doctorat</option>
+                                                <option value="2" {{ $data->diplome_id == 2 ? 'selected' : '' }}>
+                                                    DTS</option>
+                                                <option value="3" {{ $data->diplome_id == 3 ? 'selected' : '' }}>
+                                                    Master</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="id-grade">Departement</label>
+                                            <select name="dep">
+                                                <option value="1" {{ $data->dep_id == 1 ? 'selected' : '' }}>Info
+                                                </option>
+                                                <option value="2" {{ $data->dep_id == 2 ? 'selected' : '' }}>
+                                                    Mecatronique</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="id-specialite">Specialité</label>
+                                            <select name="specialite">
+                                                <option value="1"
+                                                    {{ $data->specialite_id == 1 ? 'selected' : '' }}>PA</option>
+                                                <option value="2"
+                                                    {{ $data->specialite_id == 2 ? 'selected' : '' }}>PH</option>
+                                                <option value="3"
+                                                    {{ $data->specialite_id == 3 ? 'selected' : '' }}>PES</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Status</label>
-                                        <input class="form-control" type="text" name="status" value="{{ $data->status }}">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Email</label>
+                                            <input class="form-control" type="text" name="email"
+                                                value="{{ $data->email }}">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Echelle</label>
+                                            <input class="form-control" type="text" name="echelle"
+                                                value="{{ $data->echelle }}">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label for="id-grade">Grade</label>
-                                        <select name="grade">
-                                            <option value="1" {{ $data->grade_id == 1 ? 'selected' : '' }}>PA</option>
-                                            <option value="2" {{ $data->grade_id == 2 ? 'selected' : '' }}>PH</option>
-                                            <option value="3" {{ $data->grade_id == 3 ? 'selected' : '' }}>PES</option>
-                                        </select>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Echlon</label>
+                                            <input class="form-control" type="text" name="echlon"
+                                                value="{{ $data->echlon }}">
+                                        </div>
                                     </div>
-                                    <div class="form-group">
-                                        <label for="id-grade">Diplome</label>
-                                        <select name="diplome">
-                                            <option value="1" {{ $data->diplome_id == 1 ? 'selected' : '' }}>Doctorat</option>
-                                            <option value="2" {{ $data->diplome_id == 2 ? 'selected' : '' }}>DTS</option>
-                                            <option value="3" {{ $data->diplome_id == 3 ? 'selected' : '' }}>Master</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="id-grade">Departement</label>
-                                        <select name="dep">
-                                            <option value="1" {{ $data->dep_id == 1 ? 'selected' : '' }}>Info</option>
-                                            <option value="2" {{ $data->dep_id == 2 ? 'selected' : '' }}>Mecatronique</option>
-                                        </select>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Date de recrutement ESTBM</label>
+                                            <input class="form-control" type="text" name="date_rec_estbm"
+                                                value="{{ $data->date_rec_estbm }}">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label for="id-specialite">Specialité</label>
-                                        <select name="specialite">
-                                            <option value="1" {{ $data->specialite_id == 1 ? 'selected' : '' }}>PA</option>
-                                            <option value="2" {{ $data->specialite_id == 2 ? 'selected' : '' }}>PH</option>
-                                            <option value="3" {{ $data->specialite_id == 3 ? 'selected' : '' }}>PES</option>
-                                        </select>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Date de recrutement minister</label>
+                                            <input class="form-control" type="text" name="date_rec_minis"
+                                                value="{{ $data->date_rec_minis }}">
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Etat</label>
+                                            <input class="form-control" type="text" name="etat"
+                                                value="{{ $data->etat }}">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Email</label>
-                                        <input class="form-control" type="text" name="email" value="{{ $data->email }}">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="id-grade">Sexe</label>
+                                            <select name="sexe">
+                                                <option value="M" {{ $data->sexe == 'M' ? 'selected' : '' }}>
+                                                    Homme</option>
+                                                <option value="F" {{ $data->sexe == 'F' ? 'selected' : '' }}>
+                                                    Femme</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label>Date de Naissance</label>
+                                            <input class="form-control" type="text" name="datenaisf"
+                                                value="{{ $data->datenaisf }}">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Echelle</label>
-                                        <input class="form-control" type="text" name="echelle" value="{{ $data->echelle }}">
+                                <div class="row">
+                                    <div class="col d-flex justify-content-end">
+                                        <button class="btn btn-primary" type="submit">Enregistrer</button>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Echlon</label>
-                                        <input class="form-control" type="text" name="echlon" value="{{ $data->echlon }}">
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Date de recrutement ESTBM</label>
-                                        <input class="form-control" type="text" name="date_rec_estbm" value="{{ $data->date_rec_estbm }}">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Date de recrutement minister</label>
-                                        <input class="form-control" type="text" name="date_rec_minis" value="{{ $data->date_rec_minis }}">
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Etat</label>
-                                        <input class="form-control" type="text" name="etat" value="{{ $data->etat }}">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label for="id-grade">Sexe</label>
-                                        <select name="sexe">
-                                            <option value="M" {{ $data->sexe == 'M' ? 'selected' : '' }}>Homme</option>
-                                            <option value="F" {{ $data->sexe == 'F' ? 'selected' : '' }}>Femme</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col">
-                                    <div class="form-group">
-                                        <label>Date de Naissance</label>
-                                        <input class="form-control" type="text" name="datenaisf" value="{{ $data->datenaisf }}">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col d-flex justify-content-end">
-                                    <button class="btn btn-primary" type="submit">Enregistrer</button>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </form>
-                
+                    </form>
+                </div>
                 <script>
                     function toggleEditForm() {
                         var formContainer = document.getElementById('editFormContainer');
@@ -292,7 +320,6 @@
                         }
                     }
                 </script>
-                
 
                 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
