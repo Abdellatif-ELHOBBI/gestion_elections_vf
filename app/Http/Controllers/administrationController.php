@@ -30,7 +30,7 @@ class administrationController extends Controller
     }
 
     public function updateData(Request $request, $id) {
-        Log::info('User ID being processed: ' . $id);
+        
         $data = Personnel::find($id);
         if (!$data) {
             return redirect()->back()->with('error', 'Données introuvables.');
