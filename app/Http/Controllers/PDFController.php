@@ -10,144 +10,60 @@ use App\Models\Personnel;
 use Illuminate\Http\Request;
 use setasign\Fpdi\Tcpdf\Fpdi;
 
+
 class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
-        
-        $pers = new Candidat();
+        // Récupérer les données de l'utilisateur
         $nom = $request->nom;
         $prenom = $request->prenom;
         $ppr = $request->n_som;
-        $grade = $request->grade;
 
-        $pers->nom = $nom;
-        $pers->prenom = $prenom;
-        $pers->ppr = $ppr;
-        $pers->id_grade = $grade;
-        $pers->save();
-        
-        $ppr = $request->input('n_som');
+        // Récupérer les informations de l'utilisateur depuis la base de données
         $data = Personnel::where('ppr', $ppr)->first();
-    if($data->grade->libelle == 'PA'){
-        
-        $pdfExist = storage_path('app/public/pdf/pdf_pa.pdf');
 
-        
+        // Déterminer le chemin du fichier PDF en fonction du grade de l'utilisateur
+        $cheminFichier = '';
+        $nomFichier = "$nom $prenom.pdf";
+
+        switch ($data->grade->libelle) {
+            case 'PA':
+                $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
+                break;
+            case 'PH':
+                $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
+                break;
+            case 'PES':
+                $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
+                break;
+            case 'TECH':
+                $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
+                break;
+            default:
+                // Traiter le cas où le grade n'est pas géré
+                break;
+        }
+
+        // Créer un nouveau fichier PDF en ajoutant les informations de l'utilisateur
         $pdf = new Fpdi();
-        $pdf->setSourceFile($pdfExist);
+        $pdf->setSourceFile($cheminFichier);
         $tplIdx = $pdf->importPage(1);
         $pdf->addPage();
         $pdf->useTemplate($tplIdx);
 
-        
-        $nom = $request->input('nom');
-        $prenom = $request->input('prenom');
         $pdf->SetFont('freeserif', '', 12);
-        
         $pdf->SetXY(93, 87); 
         $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
 
-        
-        $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
-        $pdf->Output($cheminFichier, 'F');
+        $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
+        $pdf->Output($cheminNouveauFichier, 'F');
 
-        
-        return response()->download($cheminFichier, $nomFichier, [
+        // Télécharger le nouveau fichier PDF
+        return response()->download($cheminNouveauFichier, $nomFichier, [
             'Content-Type' => 'application/pdf',
         ]);
-    }
-    
-    if($data->grade->libelle == 'PH'){
-        
-        $pdfExist = storage_path('app/public/pdf/pdf_ph.pdf');
-
-        
-        $pdf = new Fpdi();
-        $pdf->setSourceFile($pdfExist);
-        $tplIdx = $pdf->importPage(1);
-        $pdf->addPage();
-        $pdf->useTemplate($tplIdx);
-
-        
-        $nom = $request->input('nom');
-        $prenom = $request->input('prenom');
-        $pdf->SetFont('freeserif', '', 12);
-        
-        $pdf->SetXY(93, 87); 
-        $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
-
-        
-        $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
-        $pdf->Output($cheminFichier, 'F');
-
-        
-        return response()->download($cheminFichier, $nomFichier, [
-            'Content-Type' => 'application/pdf',
-        ]);
-    }
-
-    if($data->grade->libelle == 'PES'){
-        
-        $pdfExist = storage_path('app/public/pdf/pdf_pes.pdf');
-        
-        $pdf = new Fpdi();
-        $pdf->setSourceFile($pdfExist);
-        $tplIdx = $pdf->importPage(1);
-        $pdf->addPage();
-        $pdf->useTemplate($tplIdx);
-
-        
-        $nom = $request->input('nom');
-        $prenom = $request->input('prenom');
-        $pdf->SetFont('freeserif', '', 12);
-        
-        $pdf->SetXY(93, 87); 
-        $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
-
-        
-        $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
-        $pdf->Output($cheminFichier, 'F');
-
-        
-        return response()->download($cheminFichier, $nomFichier, [
-            'Content-Type' => 'application/pdf',
-        ]);
-    }
-
-    if($data->grade->libelle == 'TECH'){
-        
-        $pdfExist = public_path('storage/pdf/pdf_tech.pdf');
-
-        
-        $pdf = new Fpdi();
-        $pdf->setSourceFile($pdfExist);
-        $tplIdx = $pdf->importPage(1);
-        $pdf->addPage();
-        $pdf->useTemplate($tplIdx);
-
-        
-        $nom = $request->input('nom');
-        $prenom = $request->input('prenom');
-        $pdf->SetFont('freeserif', '', 12);
-        
-        $pdf->SetXY(93, 87); 
-        $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
-
-        
-        $nomFichier = "$nom " . "$prenom" . '.pdf';
-        $cheminFichier = public_path("storage/pdf/{pdf_tech.pdf}");
-        $pdf->Output($cheminFichier, 'F');
-
-        
-        return response()->download($cheminFichier, $nomFichier, [
-            'Content-Type' => 'application/pdf',
-        ]);
-    }
-
     }
 }
+
 
