@@ -58,153 +58,136 @@
         <form class="form" method="POST" action="{{ route('store') }}" novalidate>
             @csrf
             <div class="row">
-                <div class="col">
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Nom</label>
-                                <input class="form-control" type="text" name="nom">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Prenom</label>
-                                <input class="form-control" type="text" name="prenom">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label>ppr</label>
-                                <input class="form-control" type="text" name="ppr">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>status</label>
-                                <input class="form-control" type="text" name="status">
-                            </div>
-                        </div>
-                    </div>
-                    {{-- 2 --}}
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label for="id-grade">Grade</label>
-
-                                <select name="grade" >
-                                    <option value="1">PA</option>
-                                    <option value="2">PH</option>
-                                    <option value="3">PES</option>
-                                    
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="id-grade">Diplome</label>
-
-                                <select name="diplome" >
-                                    <option value="1">Doctorat</option>
-                                    <option value="2">DTS</option>
-                                    <option value="3">Master</option>
-                                    
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="id-grade">Departement</label>
-
-                                <select name="dep" >
-                                    <option value="1">Info</option>
-                                    <option value="2">Mecatronique</option>
-                                    
-                                    
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label for="id-specialite">Specialité</label>
-
-                                <select name="specialite" >
-                                    <option value="1">PA</option>
-                                    <option value="2">PH</option>
-                                    <option value="3">PES</option>
-                                    
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    {{-- 3 --}}
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label>email</label>
-                                <input class="form-control" type="text" name="email">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Echelle</label>
-                                <input class="form-control" type="text" name="echelle">
-                            </div>
-                        </div>
-                    </div>
-                    {{-- 4 --}}
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Echlon</label>
-                                <input class="form-control" type="text" name="echlon">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Date de recrutement ESTBM</label>
-                                <input class="form-control" type="text" name="date_rec_estbm">
-                            </div>
-                        </div>
-                    </div>
-                    {{-- 5 --}}
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Date de recrutement minister</label>
-                                <input class="form-control" type="text" name="date_rec_minis">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Etat</label>
-                                <input class="form-control" type="text" name="etat">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col">
-                            <div class="form-group">
-                                <label for="id-grade">sexe</label>
-
-                                <select name="sexe" >
-                                    <option value="M">Homme</option>
-                                    <option value="F">Femme</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="form-group">
-                                <label>Date de Naissance</label>
-                                <input class="form-control" type="text" name="datenaisf">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col d-flex justify-content-end">
-                            <button class="btn btn-primary" type="submit">Enregistrer</button>
-                        </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input class="form-control" type="text" name="nom">
                     </div>
                 </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input class="form-control" type="text" name="prenom">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>ppr</label>
+                        <input class="form-control" type="text" name="ppr">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Statut</label>
+                        <input class="form-control" type="text" name="status">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="id-grade">Grade</label>
+                        <select name="grade" class="form-control">
+                            <option value="1">PA</option>
+                            <option value="2">PH</option>
+                            <option value="3">PES</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id-grade">Diplôme</label>
+                        <select name="diplome" class="form-control">
+                            <option value="1">Doctorat</option>
+                            <option value="2">DTS</option>
+                            <option value="3">Master</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="id-specialite">Spécialité</label>
+                        <select name="specialite" class="form-control">
+                            <option value="1">PA</option>
+                            <option value="2">PH</option>
+                            <option value="3">PES</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id-grade">Département</label>
+                        <select name="dep" class="form-control">
+                            <option value="1">Info</option>
+                            <option value="2">Mécatronique</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input class="form-control" type="text" name="email">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Échelle</label>
+                        <input class="form-control" type="text" name="echelle">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Échelon</label>
+                        <input class="form-control" type="text" name="echlon">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Date de recrutement ESTBM</label>
+                        <input class="form-control" type="date" name="date_rec_estbm">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Date de recrutement ministère</label>
+                        <input class="form-control" type="date" name="date_rec_minis">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>État</label>
+                        <input class="form-control" type="text" name="etat">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="id-grade">Sexe</label>
+                        <select name="sexe" class="form-control">
+                            <option value="M">Homme</option>
+                            <option value="F">Femme</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Date de Naissance</label>
+                        <input class="form-control" type="date" name="datenaisf">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 d-flex justify-content-end">
+                    <button class="btn btn-primary" type="submit">Enregistrer</button>
+                </div>
+            </div>
         </form>
     </div>
+    
 
 </body>

@@ -51,12 +51,12 @@
         </div>
     </nav>
     <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <div class="e-table">
+    <div class="e-table mt-5">
         <div class="table-responsive table-lg mt-3">
             <table class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>Nom </th>
+                        <th>Nom</th>
                         <th class="max-width">Prénom</th>
                         <th class="sortable">PPR</th>
                         <th>Date de recrutement ESTBM</th>
@@ -65,9 +65,9 @@
                         <th>Etat</th>
                     </tr>
                 </thead>
-                @foreach ($datas as $data)    
-                {{-- fetch data with condition of etat de la candidature --}}
                 <tbody>
+                    @foreach ($datas as $data)
+                    {{-- fetch data with condition of etat de la candidature --}}
                     <tr>
                         <td>{{ $data->nom }}</td>
                         <td class="text-nowrap align-middle">
@@ -80,10 +80,8 @@
                         <td class="align-middle">{{ $data->id_grade }}</td>
                         <td class="align-middle">{{ $data->date_rec_minis }}</td>
                         <td class="align-middle"><button>Etat</button></td>
-                        
                     </tr>
-                    </thead>
-                @endforeach
+                    @endforeach
                 </tbody>
             </table>
             <div class="d-flex justify-content-center">
@@ -91,7 +89,6 @@
             </div>
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
