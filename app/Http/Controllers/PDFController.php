@@ -15,6 +15,18 @@ class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
+        $pers = new Candidat();
+        $nom = $request->nom;
+        $prenom = $request->prenom;
+        $ppr = $request->n_som;
+        $grade = $request->grade;
+
+        $pers->nom = $nom;
+        $pers->prenom = $prenom;
+        $pers->ppr = $ppr;
+        $pers->id_grade = $grade;
+        $pers->save();
+        
         // Récupérer les données de l'utilisateur
         $nom = $request->nom;
         $prenom = $request->prenom;
