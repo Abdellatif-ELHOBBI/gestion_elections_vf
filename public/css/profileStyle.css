@@ -1,40 +1,40 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #f8f9fa; /* Light gray background */
+    background-color: #f8f9fa;
 }
 
-/* Navbar styles */
+
 .navbar {
-    background-color: #fff; /* White background */
-    border-bottom: 2px solid #007bff; /* Blue border */
+    background-color: #fff;
+    border-bottom: 2px solid #007bff;
     padding: 15px 0;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-brand img {
-    max-height: 50px; /* Adjusted logo size */
-    width: auto; /* Ensures the logo's width adjusts based on its height */
-    max-width: none; /* Allows the logo to exceed its natural width */
+    max-height: 50px;
+    width: auto;
+    max-width: none;
 }
 
 .navbar-toggler {
-    border: none; /* Remove border */
+    border: none;
 }
 
 .nav-link {
-    color: #007bff !important; /* Blue color for links */
+    color: #007bff !important;
 }
 
 .nav-link:hover {
-    color: #0056b3 !important; /* Darker blue color on hover */
+    color: #0056b3 !important;
 }
 
-/* Card styles */
+
 .card {
     border: none;
     border-radius: 15px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    background-color: #fff; /* White background */
+    background-color: #fff;
     transition: all 0.3s ease;
 }
 
@@ -57,10 +57,10 @@ body {
 }
 
 .list-group-item:nth-child(even) {
-    background-color: #f8f9fa; /* Alternate background color */
+    background-color: #f8f9fa;
 }
 
-/* Centering logo */
+
 @media (min-width: 992px) {
     .navbar-brand {
         position: absolute;
@@ -121,9 +121,9 @@ body {
   text-align: center;
 }                                       
 .container {
-    /* flex: 1; */
+   
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 50px; /* Adjust this value as needed */
+    margin-top: 50px;
 }

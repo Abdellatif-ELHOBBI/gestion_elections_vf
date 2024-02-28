@@ -120,10 +120,29 @@
                                                     <td class="align-middle">{{ $data->etat }}</td> --}}
                                                     <td class="text-center align-middle">
                                                         <div class="btn-group align-top">
-                                                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $data->id }}">
+                                                            {{-- <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" >
                                                                 Editer
-                                                              </button>
-
+                                                              </button> --}}
+                                                              <button type="button" class="btn btn-primary"  data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="remplirFormulaireModal(
+                                                                '{{ $data->nom }}',
+                                                                '{{ $data->prenom }}',
+                                                                '{{ $data->ppr }}',
+                                                                '{{ $data->sexe }}',
+                                                                '{{ $data->datenaisf }}',
+                                                                '{{ $data->email }}',
+                                                                '{{ $data->date_rec_estbm }}',
+                                                                '{{ $data->grade_id }}',
+                                                                '{{ $data->date_rec_minis }}',
+                                                                '{{ $data->dep_id }}',
+                                                                '{{ $data->diplome_id }}',
+                                                                '{{ $data->specialite_id }}',
+                                                                '{{ $data->echelle }}',
+                                                                '{{ $data->echlon }}',
+                                                                '{{ $data->etat }}'
+                                                            )">
+                                                                Editer
+                                                            </button>
+                                                            
 
                                                             <button class="btn btn-primary"
                                                                 type="button"
@@ -325,7 +344,48 @@
                       </div>
                     </div>
                   </div>
-              
+                  <script>
+                    function remplirFormulaireModal(nom, prenom, ppr, sexe, datenaisf, email, date_rec_estbm, grade, date_rec_minis, dep, diplome, specialite, echelle, echlon, etat) {
+                        // Remplir le formulaire modal avec les données passées en paramètres
+                        document.querySelector('#exampleModal input[name="nom"]').value = nom;
+                        document.querySelector('#exampleModal input[name="prenom"]').value = prenom;
+                        document.querySelector('#exampleModal input[name="ppr"]').value = ppr;
+                        document.querySelector('#exampleModal select[name="sexe"]').value = sexe;
+                        document.querySelector('#exampleModal input[name="datenaisf"]').value = datenaisf;
+                        document.querySelector('#exampleModal input[name="email"]').value = email;
+                        document.querySelector('#exampleModal input[name="date_rec_estbm"]').value = date_rec_estbm;
+                        document.querySelector('#exampleModal select[name="grade"]').value = grade;
+                        document.querySelector('#exampleModal input[name="date_rec_minis"]').value = date_rec_minis;
+                        document.querySelector('#exampleModal select[name="dep"]').value = dep;
+                        document.querySelector('#exampleModal select[name="diplome"]').value = diplome;
+                        document.querySelector('#exampleModal select[name="specialite"]').value = specialite;
+                        document.querySelector('#exampleModal input[name="echelle"]').value = echelle;
+                        document.querySelector('#exampleModal input[name="echlon"]').value = echlon;
+                        document.querySelector('#exampleModal input[name="etat"]').value = etat;
+                
+                        
+                    }
+                </script>
+                
+                <script>
+                    // Fonction pour réinitialiser le focus sur un élément spécifique
+                    function reinitialiserFocus() {
+                        // Sélectionnez l'élément sur lequel vous souhaitez que le focus soit réinitialisé
+                        var element = document.querySelector('#boutonPrincipal');
+                
+                        // Mettez le focus sur l'élément
+                        if (element) {
+                            element.focus();
+                        }
+                    }
+                
+                    // Écoutez l'événement de fermeture du modal
+                    document.getElementById('exampleModal').addEventListener('hidden.bs.modal', function () {
+                        // Réinitialiser le focus
+                        reinitialiserFocus();
+                    });
+                </script>
+                
 
                 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
