@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Personnel;
+use App\Models\Candidat;
 use Illuminate\Http\Request;
 
 class testController extends Controller
@@ -10,7 +11,10 @@ class testController extends Controller
         // Récupérer les données de l'utilisateur depuis la session
         $pers = session('pers');
         // Faire quelque chose avec les données de l'utilisateur
-        return view('test',  ['pers' => $pers]);
+
+        $datas = Personnel::paginate(10);
+    
+    return view('test', ['datas' => $datas, 'pers' => $pers]);
         }
         
 }
