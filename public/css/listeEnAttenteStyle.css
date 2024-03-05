@@ -2,7 +2,12 @@ body {
     font-family: Arial, sans-serif;
     background-color: #f8f9fa;
 }
-
+.container{
+    margin-top: -45px;
+    zoom: 69%;
+    
+    }
+    
 
 
 .navbar {
@@ -37,7 +42,7 @@ body {
         transform: translateX(-50%);
     }
 }
-.e-table {
+/* .e-table {
     overflow-x: auto;
     zoom: 75%;
 }
@@ -63,4 +68,4 @@ body {
 
 .sortable {
     cursor: pointer;
-}
+} */

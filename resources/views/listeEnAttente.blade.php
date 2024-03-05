@@ -50,47 +50,61 @@
             </div>
         </div>
     </nav>
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <div class="e-table mt-5">
-        <div class="table-responsive table-lg mt-3">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th class="max-width">Prénom</th>
-                        <th class="sortable">PPR</th>
-                        <th>Date de recrutement ESTBM</th>
-                        <th>Grade</th>
-                        <th>Date de recrutement Minister</th>
-                        <th>Etat</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($datas as $data)
-                    {{-- fetch data with condition of etat de la candidature --}}
-                    <tr>
-                        <td>{{ $data->personnel->nom }}</td>
-                        <td class="text-nowrap align-middle">
-                            <span>{{ $data->personnel->prenom }}</span>
-                        </td>
-                        <td class="text-nowrap align-middle">
-                            <span>{{ $data->personnel->ppr }}</span>
-                        </td>
-                        <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
-                        <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
-                        <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
-                        <td class="align-middle"><button>Etat</button></td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            <div class="d-flex justify-content-center">
-                {{ $datas->links('pagination::bootstrap-4') }}
+    {{-- <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet"> --}}
+    <div class="row flex-lg-nowrap">
+        <div class="col mb-3">
+            <div class="e-panel card">
+                <div class="card-body">
+                    <div class="card-title">
+                        <h6 class="mr-2"><span>La liste</span><small class="px-1">des demandes</small></h6>
+                    </div>
+                    <div class="e-table">
+                        <div class="table-responsive table-lg mt-3">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th class="max-width">Prénom</th>
+                                        <th class="sortable">PPR</th>
+                                        <th>Grade</th>
+                                        <th>Date de recrutement ESTBM</th>
+                                        <th>Date de recrutment Minister</th>
+                                        <th>Etat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($datas as $data)
+                                        <tr>
+                                            <td>{{ $data->personnel->nom }}</td>
+                                            <td class="text-nowrap align-middle">
+                                                <span>{{ $data->personnel->prenom }}</span></td>
+                                            <td class="text-nowrap align-middle">
+                                                <span>{{ $data->personnel->ppr }}</span></td>
+                                            <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
+                                            <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
+                                            <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
+                                            <td class="text-center align-middle">
+                                                <div class="btn-group align-top">
+                                                    <button type="button" class="btn btn-primary editBtn">Etat</button>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                            <div class="d-flex justify-content-center">
+                                {{ $datas->links('pagination::bootstrap-4') }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
 </body>
 
 </html>

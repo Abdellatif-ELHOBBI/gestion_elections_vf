@@ -299,5 +299,47 @@
     </script>
     
 </body>
-
+//////////////////////////
+<div class="e-table">
+    <div class="table-responsive table-lg mt-3">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th class="max-width">Prénom</th>
+                    <th class="sortable">PPR</th>
+                    <th>Sexe</th>
+                    <th>Date Naissance</th>
+                    <th>Email</th>
+                    <th>Date de recrutement ESTBM</th>
+                    <th>Grade</th>
+                    <th>Date de recrutment Minister</th>
+                    <th>Departement</th>
+                    <th>Diplome</th>
+                    <th>Spécialité</th>
+                    <th>Editer/Supprimer</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($datas as $data)
+                    <tr>
+                        <td>{{ $data->nom }}</td>
+                        <td class="text-nowrap align-middle"><span>{{ $data->prenom }}</span></td>
+                        <td class="text-nowrap align-middle"><span>{{ $data->ppr }}</span></td>
+                        <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
+                        <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
+                        <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
+                        <td class="text-center align-middle">
+                            <div class="btn-group align-top">
+                                <button type="button" class="btn btn-primary editBtn">Etat</button>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center">
+            {{ $datas->links('pagination::bootstrap-4') }}
+        </div>
+    </div>
+</div>
 </html>
