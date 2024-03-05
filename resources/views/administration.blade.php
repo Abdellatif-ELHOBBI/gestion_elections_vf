@@ -144,9 +144,9 @@
                                                                                     <label for="sexe">Sexe</label>
                                                                                     <select class="form-select"
                                                                                         id="sexe" name="sexe">
-                                                                                        <option value="Masculin">
+                                                                                        <option value="M">
                                                                                             Masculin</option>
-                                                                                        <option value="Féminin">Féminin
+                                                                                        <option value="F">Féminin
                                                                                         </option>
                                                                                     </select>
                                                                                 </div>
@@ -193,25 +193,29 @@
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="departement">Departement</label>
-                                                                                    <input type="text"
-                                                                                        class="form-control"
-                                                                                        id="departement"
-                                                                                        name="departement">
+                                                                                        <select name="departement" class="form-control">
+                                                                                            <option value="1">PA</option>
+                                                                                            <option value="2">PH</option>
+                                                                                            <option value="3">PES</option>
+                                                                                        </select>
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="diplome">Diplome</label>
-                                                                                    <input type="text"
-                                                                                        class="form-control"
-                                                                                        id="diplome" name="diplome">
+                                                                                        <select name="diplome" class="form-control">
+                                                                                            <option value="1">PA</option>
+                                                                                            <option value="2">PH</option>
+                                                                                            <option value="3">PES</option>
+                                                                                        </select>
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="specialite">Spécialité</label>
-                                                                                    <input type="text"
-                                                                                        class="form-control"
-                                                                                        id="specialite"
-                                                                                        name="specialite">
+                                                                                        <select name="specialite" class="form-control">
+                                                                                            <option value="1">PA</option>
+                                                                                            <option value="2">PH</option>
+                                                                                            <option value="3">PES</option>
+                                                                                        </select>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="modal-footer">

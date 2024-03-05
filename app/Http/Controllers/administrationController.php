@@ -70,11 +70,11 @@ class administrationController extends Controller
         $user->datenaisf = $request->input('date_naissance');
         $user->email = $request->input('email');
         $user->date_rec_estbm = $request->input('date_recrutement_estbm');
-        $user->grades = $request->input('grade');
+        $user->id_grade = $request->input('grade');
         $user->date_rec_minis = $request->input('date_recrutement_minister');
-        $user->departement = $request->input('departement');
-        $user->diplome = $request->input('diplome');
-        $user->specialite = $request->input('specialite');
+        $user->id_dep = $request->input('departement');
+        $user->id_diplome = $request->input('diplome');
+        $user->id_specialite = $request->input('specialite');
 
         // Save the updated user
         $user->save();
