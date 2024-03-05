@@ -35,6 +35,7 @@ Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->n
 Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
 Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
 Route::get('/listeEnAttente', [listeEnAttenteController::class , 'show'])->name('listeEnAttente');
+Route::post('/candidat/{id}/update-etat', [listeEnAttenteController::class , 'updateEtat'])->name('update-etat');
 
 Route::get('/edit/{id}', [administrationController::class , 'edit'])->name('editUser');
 Route::post('/update/{id}', [administrationController::class ,'update'])->name('updateUser');

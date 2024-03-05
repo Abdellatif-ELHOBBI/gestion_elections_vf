@@ -17,4 +17,15 @@ class Candidat extends Model
         return $this->belongsTo(Instance::class, 'id_instance');
     }
     use HasFactory;
+
+    protected $fillable = [
+        'nom',
+        'prenom',
+        'ppr',
+        'grade',
+        'date_rec_estbm',
+        'date_rec_minis',
+        'instance_id',
+        'etat', 
+    ];
 }

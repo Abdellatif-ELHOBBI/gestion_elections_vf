@@ -90,13 +90,19 @@
                                             <td class="align-middle">{{ $data->etat }}</td>
                                             <td class="text-center align-middle">
                                                 <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <button type="button" class="btn btn-success">Accepter</button>
-                                                    <button type="button" class="btn btn-danger">Refuser</button>
-                                                    
-                                                  </div>
-                                                {{-- <button type="button" class="btn btn-success">Accepter</button>
-                                                <button type="button" class="btn btn-danger">Refuser</button> --}}
+                                                    <form id="validationForm" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                        @csrf
+                                                        <input type="hidden" name="action" value="valider">
+                                                        <button type="button" id="validationButton" class="btn btn-success">Accepter</button>
+                                                    </form>
+                                                    <form id="refusalForm" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                        @csrf
+                                                        <input type="hidden" name="action" value="refuser">
+                                                        <button type="button" id="refusalButton" class="btn btn-danger">Refuser</button>
+                                                    </form>
+                                                </div>
                                             </td>
+                                            
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -110,6 +116,54 @@
             </div>
         </div>
     </div>
+<!-- Modal de succès pour la validation -->
+<div class="modal fade" id="successValidationModal" tabindex="-1" aria-labelledby="successValidationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="successValidationModalLabel">Validation réussie</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Votre validation a été effectuée avec succès.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal de succès pour le refus -->
+  <div class="modal fade" id="successRefusalModal" tabindex="-1" aria-labelledby="successRefusalModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="successRefusalModalLabel">Refus réussi</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          Votre refus a été effectué avec succès.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    // JavaScript pour afficher le modal de succès de la validation
+    document.getElementById('validationButton').addEventListener('click', function() {
+        $('#successValidationModal').modal('show');
+        $('#validationForm').submit(); // Soumettre le formulaire après avoir affiché le modal
+    });
+
+    // JavaScript pour afficher le modal de succès du refus
+    document.getElementById('refusalButton').addEventListener('click', function() {
+        $('#successRefusalModal').modal('show');
+        $('#refusalForm').submit(); // Soumettre le formulaire après avoir affiché le modal
+    });
+</script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
