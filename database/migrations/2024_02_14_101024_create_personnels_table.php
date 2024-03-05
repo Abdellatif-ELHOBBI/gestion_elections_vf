@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom');
+            $table->string('nomComplet_arb');
             $table->string('ppr',7)->unique();
             $table->string('status');
             $table->string('sexe',1);

@@ -31,7 +31,7 @@
                 <div class="col-lg-6">
                     <div class="card2 card border-0 px-4 py-5">
                         <div class="row mb-4 px-3">
-                            <h3>Espace enseignant</h3>
+                            <h3>Espace Candidat</h3>
                         </div>
                         <div class="row px-3 mb-4">
                             <div class="line"></div>

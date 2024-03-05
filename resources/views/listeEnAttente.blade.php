@@ -69,7 +69,9 @@
                                         <th>Grade</th>
                                         <th>Date de recrutement ESTBM</th>
                                         <th>Date de recrutment Minister</th>
+                                        <th>Instance</th>
                                         <th>Etat</th>
+                                        <th>Validation</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -83,9 +85,16 @@
                                             <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
+                                            <td class="align-middle">{{ $data->instance->libelle_arb }}</td>
+                                            <td class="align-middle">{{ $data->etat }}</td>
                                             <td class="text-center align-middle">
-                                                <div class="btn-group align-top">
-                                                    <button type="button" class="btn btn-primary editBtn">Etat</button>
+                                                <div class="btn-group" role="group" aria-label="Basic example">
+                                                    <button type="button" class="btn btn-success">Accepter</button>
+                                                    <button type="button" class="btn btn-danger">Refuser</button>
+                                                    
+                                                  </div>
+                                                {{-- <button type="button" class="btn btn-success">Accepter</button>
+                                                <button type="button" class="btn btn-danger">Refuser</button> --}}
                                             </td>
                                         </tr>
                                     @endforeach
