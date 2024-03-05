@@ -63,15 +63,15 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
-                                        <th>Nom</th>
-                                        <th class="max-width">Prénom</th>
-                                        <th class="sortable">PPR</th>
-                                        <th>Grade</th>
-                                        <th>Date de recrutement ESTBM</th>
-                                        <th>Date de recrutment Minister</th>
-                                        <th>Instance</th>
-                                        <th>Etat</th>
-                                        <th>Validation</th>
+                                        <th class="text-nowrap align-middle">Nom</th>
+                                        <th class="text-nowrap align-middle">Prénom</th>
+                                        <th class="text-nowrap align-middle">PPR</th>
+                                        <th class="text-nowrap align-middle">Grade</th>
+                                        <th class="text-nowrap align-middle">Date de recrutement ESTBM</th>
+                                        <th class="text-nowrap align-middle">Date de recrutment Minister</th>
+                                        <th class="text-nowrap align-middle">Instance</th>
+                                        <th class="text-nowrap align-middle">Etat</th>
+                                        <th class="text-nowrap align-middle">Validation</th>
                                     </tr>
                                 </thead>
                                 <tbody>
