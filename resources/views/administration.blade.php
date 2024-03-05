@@ -68,31 +68,29 @@
                                     <table class="table table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Nom</th>
-                                                <th class="max-width">Prénom</th>
-                                                <th class="sortable">PPR</th>
-                                                <th>Sexe</th>
-                                                <th>Date Naissance</th>
-                                                <th>Email</th>
-                                                <th>Date de recrutement ESTBM</th>
-                                                <th>Grade</th>
-                                                <th>Date de recrutment Minister</th>
-                                                <th>Departement</th>
-                                                <th>Diplome</th>
-                                                <th>Spécialité</th>
-                                                <th>Editer/Supprimer</th>
+                                                <th class="text-nowrap align-middle">Nom</th>
+                                                <th class="text-nowrap align-middle">Prénom</th>
+                                                <th class="text-nowrap align-middle">PPR</th>
+                                                <th class="text-nowrap align-middle">Sexe</th>
+                                                <th class="text-nowrap align-middle">Date Naissance</th>
+                                                <th class="text-nowrap align-middle">Email</th>
+                                                <th class="text-nowrap align-middle">Date de recrutement ESTBM</th>
+                                                <th class="text-nowrap align-middle">Grade</th>
+                                                <th class="text-nowrap align-middle">Date de recrutment Minister</th>
+                                                <th class="text-nowrap align-middle">Departement</th>
+                                                <th class="text-nowrap align-middle">Diplome</th>
+                                                <th class="text-nowrap align-middle">Spécialité</th>
+                                                <th class="text-nowrap align-middle">Editer/Supprimer</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach ($datas as $data)
                                                 <tr>
-                                                    <td>{{ $data->nom }}</td>
-                                                    <td class="text-nowrap align-middle">
-                                                        <span>{{ $data->prenom }}</span>
-                                                    </td>
-                                                    <td class="text-nowrap align-middle">
-                                                        <span>{{ $data->ppr }}</span>
-                                                    </td>
+
+                                                    <td class="text-nowrap align-middle"><span>{{ $data->nom }}</span></td>
+                                                    <td class="text-nowrap align-middle"><span>{{ $data->prenom }}</span></td>
+                                                    <td class="text-nowrap align-middle"><span>{{ $data->ppr }}</span></td>
+
                                                     <td class="align-middle">{{ $data->sexe }}</td>
                                                     <td class="align-middle">{{ $data->datenaisf }}</td>
                                                     <td class="align-middle">{{ $data->email }}</td>

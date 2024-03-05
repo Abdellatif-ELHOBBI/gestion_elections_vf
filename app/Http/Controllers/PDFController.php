@@ -19,9 +19,11 @@ class PDFController extends Controller
         $pers = new Candidat();
         $id_pers = $request->id_pers;
         $id_ins = $request->id_ins;
+        $etat = $request->etat;
 
         $pers->id_personnel = $id_pers;
         $pers->id_instance = $id_ins;
+        $pers->etat = $etat;
         $pers->save();
         
         // Récupérer les données de l'utilisateur

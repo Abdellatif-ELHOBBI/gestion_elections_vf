@@ -63,19 +63,22 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
-                                        <th>Nom</th>
-                                        <th class="max-width">Prénom</th>
-                                        <th class="sortable">PPR</th>
-                                        <th>Grade</th>
-                                        <th>Date de recrutement ESTBM</th>
-                                        <th>Date de recrutment Minister</th>
-                                        <th>Etat</th>
+                                        <th class="text-nowrap align-middle">Nom</th>
+                                        <th class="text-nowrap align-middle">Prénom</th>
+                                        <th class="text-nowrap align-middle">PPR</th>
+                                        <th class="text-nowrap align-middle">Grade</th>
+                                        <th class="text-nowrap align-middle">Date de recrutement ESTBM</th>
+                                        <th class="text-nowrap align-middle">Date de recrutment Minister</th>
+                                        <th class="text-nowrap align-middle">Instance</th>
+                                        <th class="text-nowrap align-middle">Etat</th>
+                                        <th class="text-nowrap align-middle">Validation</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($datas as $data)
                                         <tr>
-                                            <td>{{ $data->personnel->nom }}</td>
+                                            <td class="text-nowrap align-middle">
+                                                <span>{{ $data->personnel->nom }}</span></td>
                                             <td class="text-nowrap align-middle">
                                                 <span>{{ $data->personnel->prenom }}</span></td>
                                             <td class="text-nowrap align-middle">
@@ -83,9 +86,16 @@
                                             <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
+                                            <td class="align-middle">{{ $data->instance->libelle_arb }}</td>
+                                            <td class="align-middle">{{ $data->etat }}</td>
                                             <td class="text-center align-middle">
-                                                <div class="btn-group align-top">
-                                                    <button type="button" class="btn btn-primary editBtn">Etat</button>
+                                                <div class="btn-group" role="group" aria-label="Basic example">
+                                                    <button type="button" class="btn btn-success">Accepter</button>
+                                                    <button type="button" class="btn btn-danger">Refuser</button>
+                                                    
+                                                  </div>
+                                                {{-- <button type="button" class="btn btn-success">Accepter</button>
+                                                <button type="button" class="btn btn-danger">Refuser</button> --}}
                                             </td>
                                         </tr>
                                     @endforeach
