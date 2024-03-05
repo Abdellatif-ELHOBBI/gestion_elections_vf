@@ -31,8 +31,10 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a></li>
-                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demandes en attente</a> <span class="badge 1"></span></li>
+                            <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a>
+                            </li>
+                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demandes en
+                                    attente</a> <span class="badge 1"></span></li>
                         </ul>
                     </li>
                 </ul>
@@ -66,7 +68,7 @@
                                     <table class="table table-bordered">
                                         <thead>
                                             <tr>
-                                                <th>Nom </th>
+                                                <th>Nom</th>
                                                 <th class="max-width">Prénom</th>
                                                 <th class="sortable">PPR</th>
                                                 <th>Sexe</th>
@@ -74,73 +76,164 @@
                                                 <th>Email</th>
                                                 <th>Date de recrutement ESTBM</th>
                                                 <th>Grade</th>
-                                                <th>Date de recrutement Minister</th>
-                                                <th>Département</th>
-                                                <th>Diplôme</th>
+                                                <th>Date de recrutment Minister</th>
+                                                <th>Departement</th>
+                                                <th>Diplome</th>
                                                 <th>Spécialité</th>
                                                 <th>Editer/Supprimer</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach ($datas as $data)
-                                            <tr>
-                                                <td>{{ $data->nom }}</td>
-                                                <td class="text-nowrap align-middle"><span>{{ $data->prenom }}</span></td>
-                                                <td class="text-nowrap align-middle"><span>{{ $data->ppr }}</span></td>
-                                                <td class="align-middle">{{ $data->sexe }}</td>
-                                                <td class="align-middle">{{ $data->datenaisf }}</td>
-                                                <td class="align-middle">{{ $data->email }}</td>
-                                                <td class="align-middle">{{ $data->date_rec_estbm }}</td>
-                                                <td class="align-middle">{{ $data->grade->libelle }}</td>
-                                                <td class="align-middle">{{ $data->date_rec_minis }}</td>
-                                                <td class="align-middle">{{ $data->dep->libelle }}</td>
-                                                <td class="align-middle">{{ $data->diplome->libelle }}</td>
-                                                <td class="align-middle">{{ $data->specialite->libelle }}</td>
-                                                <td class="text-center align-middle">
-                                                    <div class="btn-group align-top">
-                                                        <button type="button" class="btn btn-primary editBtn" data-id="{{ $data->id }}">Editer</button>
-                                                        <button class="btn btn-primary" type="button" onclick="event.preventDefault(); if(confirm('Êtes-vous sûr de vouloir supprimer cet élément?')) { window.location.href = '{{ route('delete.data', ['id' => $data->id]) }}'; }">
-                                                            Supprimer
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <!-- Modal d'édition -->
-    <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editModalLabel">Modifier l'utilisateur</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <!-- Formulaire de modification -->
-                    <form id="editForm" method="POST" action="{{ route('update.data', ['id' => $data->id]) }}">
-
-                        @csrf
-                        <!-- Champ user_id caché pour identifier l'utilisateur -->
-                        <input type="hidden" name="user_id" id="user_id">
-                        <div class="form-group">
-                            <label for="nom">Nom:</label>
-                            <input type="text" class="form-control" id="nom" name="nom">
-                        </div>
-                        <div class="form-group">
-                            <label for="prenom">Prénom:</label>
-                            <input type="text" class="form-control" id="prenom" name="prenom">
-                        </div>
-                        <div class="form-group">
-                            <label for="ppr">PPR:</label>
-                            <input type="text" class="form-control" id="ppr" name="ppr">
-                        </div>
-                        <!-- Ajoutez d'autres champs ici -->
-                        <button type="submit" class="btn btn-primary">Enregistrer</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+                                                <tr>
+                                                    <td>{{ $data->nom }}</td>
+                                                    <td class="text-nowrap align-middle"><span>{{ $data->prenom }}</span></td>
+                                                    <td class="text-nowrap align-middle"><span>{{ $data->ppr }}</span></td>
+                                                    <td class="align-middle">{{ $data->sexe }}</td>
+                                                    <td class="align-middle">{{ $data->datenaisf }}</td>
+                                                    <td class="align-middle">{{ $data->email }}</td>
+                                                    <td class="align-middle">{{ $data->date_rec_estbm }}</td>
+                                                    <td class="align-middle">{{ $data->grade->libelle }}</td>
+                                                    <td class="align-middle">{{ $data->date_rec_minis }}</td>
+                                                    <td class="align-middle">{{ $data->dep->libelle }}</td>
+                                                    <td class="align-middle">{{ $data->diplome->libelle }}</td>
+                                                    <td class="align-middle">{{ $data->specialite->libelle }}</td>
+                                                    <td class="text-center align-middle">
+                                                        <div class="btn-group align-top">
+                                                            <button type="button" class="btn btn-primary editBtn"
+                                                                data-id="{{ $data->id }}">Editer</button>
+                                                            <div class="modal fade" id="editModal" tabindex="-1"
+                                                                aria-labelledby="editModalLabel" aria-hidden="true">
+                                                                <div class="modal-dialog">
+                                                                    <div class="modal-content">
+                                                                        <div class="modal-header">
+                                                                            <h5 class="modal-title" id="editModalLabel">
+                                                                                Edit User</h5>
+                                                                            <button type="button" class="btn-close"
+                                                                                data-bs-dismiss="modal"
+                                                                                aria-label="Close"></button>
+                                                                        </div>
+                                                                        <form id="editForm"
+                                                                            action="{{ route('updateUser', ['id' => $data->id]) }}"
+                                                                            method="POST">
+                                                                            @csrf
+                                                                            {{-- @method('PUT') --}}
+                                                                            <div class="modal-body">
+                                                                                <input type="hidden" name="user_id"
+                                                                                    id="user_id" value="">
+                                                                                <div class="form-group">
+                                                                                    <label for="nom">Nom</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="nom" name="nom">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="prenom">Prénom</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="prenom" name="prenom">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="ppr">PPR</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="ppr" name="ppr">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="sexe">Sexe</label>
+                                                                                    <select class="form-select"
+                                                                                        id="sexe" name="sexe">
+                                                                                        <option value="Masculin">
+                                                                                            Masculin</option>
+                                                                                        <option value="Féminin">Féminin
+                                                                                        </option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="date_naissance">Date
+                                                                                        Naissance</label>
+                                                                                    <input type="date"
+                                                                                        class="form-control"
+                                                                                        id="date_naissance"
+                                                                                        name="date_naissance">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="email">Email</label>
+                                                                                    <input type="email"
+                                                                                        class="form-control"
+                                                                                        id="email" name="email">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="date_recrutement_estbm">Date
+                                                                                        de recrutement ESTBM</label>
+                                                                                    <input type="date"
+                                                                                        class="form-control"
+                                                                                        id="date_recrutement_estbm"
+                                                                                        name="date_recrutement_estbm">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="grade">Grade</label>
+                                                                                    <select name="grade" class="form-control">
+                                                                                        <option value="1">PA</option>
+                                                                                        <option value="2">PH</option>
+                                                                                        <option value="3">PES</option>
+                                                                                    </select>
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="date_recrutement_minister">Date
+                                                                                        de recrutement Minister</label>
+                                                                                    <input type="date"
+                                                                                        class="form-control"
+                                                                                        id="date_recrutement_minister"
+                                                                                        name="date_recrutement_minister">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="departement">Departement</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="departement"
+                                                                                        name="departement">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="diplome">Diplome</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="diplome" name="diplome">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        for="specialite">Spécialité</label>
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        id="specialite"
+                                                                                        name="specialite">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">Close</button>
+                                                                                <button type="submit"
+                                                                                    class="btn btn-primary">Save
+                                                                                    changes</button>
+                                                                            </div>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <button class="btn btn-primary"
+                                                                type="button"
+                                                                onclick="event.preventDefault(); if(confirm('Êtes-vous sûr de vouloir supprimer cet élément?')) { window.location.href = '{{ route('delete.data', ['id' => $data->id]) }}'; }">
+                                                                Supprimer
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
                                             @endforeach
                                         </tbody>
                                     </table>
@@ -156,7 +249,8 @@
         </div>
     </div>
 
-    
+    <!-- Edit Modal -->
+
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
@@ -164,21 +258,46 @@
     <script>
         $(document).ready(function() {
             $('.editBtn').on('click', function() {
-                $('#editModal').modal('show');
-                // Récupérer les données de l'utilisateur
-                var userId = $(this).data('id');
-                var nom = $(this).closest('tr').find('td:eq(0)').text().trim(); // Première colonne
-                var prenom = $(this).closest('tr').find('td:eq(1)').text().trim(); // Deuxième colonne
-                var ppr = $(this).closest('tr').find('td:eq(2)').text().trim(); // Troisième colonne
-                // Pré-remplir le formulaire avec les données de l'utilisateur
+                var userId = $(this).data('id'); // Get the user ID from the button's data-id attribute
+                var row = $(this).closest('tr');
+                var nom = row.find('td:eq(0)').text().trim();
+                var prenom = row.find('td:eq(1)').text().trim();
+                var ppr = row.find('td:eq(2)').text().trim();
+                var sexe = row.find('td:eq(3)').text().trim();
+                var dateNaissance = row.find('td:eq(4)').text().trim();
+                var email = row.find('td:eq(5)').text().trim();
+                var dateRecEstbm = row.find('td:eq(6)').text().trim();
+                var grade = row.find('td:eq(7)').text().trim();
+                var dateRecMinister = row.find('td:eq(8)').text().trim();
+                var departement = row.find('td:eq(9)').text().trim();
+                var diplome = row.find('td:eq(10)').text().trim();
+                var specialite = row.find('td:eq(11)').text().trim();
+    
+                // Set the values of the form fields
                 $('#user_id').val(userId);
                 $('#nom').val(nom);
                 $('#prenom').val(prenom);
                 $('#ppr').val(ppr);
-                // Ajoutez d'autres champs ici
+                $('#sexe').val(sexe);
+                $('#date_naissance').val(dateNaissance);
+                $('#email').val(email);
+                $('#date_recrutement_estbm').val(dateRecEstbm);
+                $('#grade').val(grade);
+                $('#date_recrutement_minister').val(dateRecMinister);
+                $('#departement').val(departement);
+                $('#diplome').val(diplome);
+                $('#specialite').val(specialite);
+    
+                // Update the form action URL dynamically
+                var actionUrl = "{{ url('/update') }}/" + userId;
+                $('#editForm').attr('action', actionUrl);
+    
+                // Show the corresponding modal
+                $('#editModal').modal('show');
             });
         });
     </script>
+    
 </body>
 
 </html>

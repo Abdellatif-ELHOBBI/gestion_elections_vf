@@ -31,7 +31,11 @@ Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'sh
 Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
 Route::get('/logout', [loginController::class, 'logout'])->name('logout');
 Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->name('delete.data');
-Route::post('/update/{id}',  [administrationController::class , 'updateData'])->name('update.data');
+// Route::post('/update/{id}',  [administrationController::class , 'updateData'])->name('update.data');
 Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
 Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
 Route::get('/listeEnAttente', [listeEnAttenteController::class , 'show'])->name('listeEnAttente');
+
+Route::get('/edit/{id}', [administrationController::class , 'edit'])->name('editUser');
+Route::post('/update/{id}', [administrationController::class ,'update'])->name('updateUser');
+// Route::delete('/delete/{id}', [administrationController::class ,'destroy'])->name('deleteUser');
