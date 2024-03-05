@@ -13,15 +13,10 @@ return new class extends Migration
     {
         Schema::create('candidats', function (Blueprint $table) {
             $table->id();
-            $table->string('nom');
-            $table->string('prenom');
-            $table->string('ppr',7);
-            $table->unsignedBigInteger('id_grade');
-            $table->string('status');
-            $table->date('date_rec_estbm');
-            $table->date('date_rec_minis');
-            $table->string('etat')->nullable();
-            $table->foreign('id_grade')->references('id')->on('grades');
+            $table->unsignedBigInteger('id_personnel');
+            $table->unsignedBigInteger('id_instance');
+            $table->foreign('id_personnel')->references('id')->on('personnels');
+            $table->foreign('id_instance')->references('id')->on('instances');
             $table->timestamps();
         });
     }

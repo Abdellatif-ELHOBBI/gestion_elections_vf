@@ -15,6 +15,7 @@ class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
+        //Insertion dans la table Candidat
         $pers = new Candidat();
         $nom = $request->nom;
         $prenom = $request->prenom;
