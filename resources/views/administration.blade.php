@@ -34,7 +34,7 @@
                             <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a>
                             </li>
                             <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demandes en
-                                    attente</a> <span class="badge 1"> {{$nombreDemandesEnAttente}}</span></li>
+                                    attente</a> <span class="badge 1"> {{ $nombreDemandesEnAttente }}</span></li>
                         </ul>
                     </li>
                 </ul>
@@ -87,8 +87,12 @@
                                             @foreach ($datas as $data)
                                                 <tr>
                                                     <td>{{ $data->nom }}</td>
-                                                    <td class="text-nowrap align-middle"><span>{{ $data->prenom }}</span></td>
-                                                    <td class="text-nowrap align-middle"><span>{{ $data->ppr }}</span></td>
+                                                    <td class="text-nowrap align-middle">
+                                                        <span>{{ $data->prenom }}</span>
+                                                    </td>
+                                                    <td class="text-nowrap align-middle">
+                                                        <span>{{ $data->ppr }}</span>
+                                                    </td>
                                                     <td class="align-middle">{{ $data->sexe }}</td>
                                                     <td class="align-middle">{{ $data->datenaisf }}</td>
                                                     <td class="align-middle">{{ $data->email }}</td>
@@ -197,29 +201,41 @@
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="departement">Departement</label>
-                                                                                        <select name="departement" class="form-control">
-                                                                                            <option value="1">PA</option>
-                                                                                            <option value="2">PH</option>
-                                                                                            <option value="3">PES</option>
-                                                                                        </select>
+                                                                                    <select name="departement"
+                                                                                        class="form-control">
+                                                                                        <option value="1">PA
+                                                                                        </option>
+                                                                                        <option value="2">PH
+                                                                                        </option>
+                                                                                        <option value="3">PES
+                                                                                        </option>
+                                                                                    </select>
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="diplome">Diplome</label>
-                                                                                        <select name="diplome" class="form-control">
-                                                                                            <option value="1">PA</option>
-                                                                                            <option value="2">PH</option>
-                                                                                            <option value="3">PES</option>
-                                                                                        </select>
+                                                                                    <select name="diplome"
+                                                                                        class="form-control">
+                                                                                        <option value="1">PA
+                                                                                        </option>
+                                                                                        <option value="2">PH
+                                                                                        </option>
+                                                                                        <option value="3">PES
+                                                                                        </option>
+                                                                                    </select>
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label
                                                                                         for="specialite">Spécialité</label>
-                                                                                        <select name="specialite" class="form-control">
-                                                                                            <option value="1">PA</option>
-                                                                                            <option value="2">PH</option>
-                                                                                            <option value="3">PES</option>
-                                                                                        </select>
+                                                                                    <select name="specialite"
+                                                                                        class="form-control">
+                                                                                        <option value="1">PA
+                                                                                        </option>
+                                                                                        <option value="2">PH
+                                                                                        </option>
+                                                                                        <option value="3">PES
+                                                                                        </option>
+                                                                                    </select>
                                                                                 </div>
                                                                             </div>
                                                                             <div class="modal-footer">
@@ -230,15 +246,33 @@
                                                                                     class="btn btn-primary">Save
                                                                                     changes</button>
                                                                             </div>
+                                                                            <input type="hidden" id="deleteUserId" name="deleteUserId">
+
                                                                         </form>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <button class="btn btn-primary"
-                                                                type="button"
-                                                                onclick="event.preventDefault(); if(confirm('Êtes-vous sûr de vouloir supprimer cet élément?')) { window.location.href = '{{ route('delete.data', ['id' => $data->id]) }}'; }">
-                                                                Supprimer
-                                                            </button>
+                                                            <button onclick="showDeletePopup('{{ $data->id }}')">Delete Item</button>
+
+                                                            <div class="popup" id="popup">
+                                                                <div class="popup-content">
+                                                                    <div class="icon-container">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                                                            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                                                          </svg>
+                                                                    </div>
+                                                                    <h2>Delete Item?</h2>
+                                                                    <p>Are you sure you want to delete this item?</p>
+                                                                    <div class="button-container">
+                                                                        <button
+                                                                            onclick="cancelDelete()">Cancel</button>
+                                                                            <button class="btn btn-primary" type="button" onclick="deleteUser()">Supprimer</button>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -280,7 +314,7 @@
                 var departement = row.find('td:eq(9)').text().trim();
                 var diplome = row.find('td:eq(10)').text().trim();
                 var specialite = row.find('td:eq(11)').text().trim();
-    
+
                 // Set the values of the form fields
                 $('#user_id').val(userId);
                 $('#nom').val(nom);
@@ -295,17 +329,39 @@
                 $('#departement').val(departement);
                 $('#diplome').val(diplome);
                 $('#specialite').val(specialite);
-    
+
                 // Update the form action URL dynamically
                 var actionUrl = "{{ url('/update') }}/" + userId;
                 $('#editForm').attr('action', actionUrl);
-    
+
                 // Show the corresponding modal
                 $('#editModal').modal('show');
             });
         });
     </script>
+
+    <script>
+       
+       function showDeletePopup(userId) {
+        document.getElementById('popup').style.display = 'block';
+        document.getElementById('deleteUserId').value = userId; // Set the user ID in a hidden input field
+    }
+       
+
+        function cancelDelete() {
+            document.getElementById('popup').style.display = 'none';
+        }
     
+        
+    function deleteUser() {
+        var userId = document.getElementById('deleteUserId').value;
+        window.location.href = '{{ url('delete') }}/' + userId; // Use url() to generate the correct URL
+    }
+
+
+
+    </script>
+
 </body>
 
 </html>
