@@ -77,7 +77,8 @@
                                 <tbody>
                                     @foreach ($datas as $data)
                                         <tr>
-                                            <td>{{ $data->personnel->nom }}</td>
+                                            <td class="text-nowrap align-middle">
+                                                <span>{{ $data->personnel->nom }}</span></td>
                                             <td class="text-nowrap align-middle">
                                                 <span>{{ $data->personnel->prenom }}</span></td>
                                             <td class="text-nowrap align-middle">
