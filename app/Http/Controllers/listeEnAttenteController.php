@@ -10,6 +10,7 @@ class listeEnAttenteController extends Controller
     public function show()
     {
         $datas = Candidat::paginate(10);
+        // dd($datas);
         return view('listeEnAttente', ['datas' => $datas]);
     }
 }

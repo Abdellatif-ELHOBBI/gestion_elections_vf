@@ -69,16 +69,16 @@
                     @foreach ($datas as $data)
                     {{-- fetch data with condition of etat de la candidature --}}
                     <tr>
-                        <td>{{ $data->nom }}</td>
+                        <td>{{ $data->personnel->nom }}</td>
                         <td class="text-nowrap align-middle">
-                            <span>{{ $data->prenom }}</span>
+                            <span>{{ $data->personnel->prenom }}</span>
                         </td>
                         <td class="text-nowrap align-middle">
-                            <span>{{ $data->ppr }}</span>
+                            <span>{{ $data->personnel->ppr }}</span>
                         </td>
-                        <td class="align-middle">{{ $data->date_rec_estbm }}</td>
-                        <td class="align-middle">{{ $data->id_grade }}</td>
-                        <td class="align-middle">{{ $data->date_rec_minis }}</td>
+                        <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
+                        <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
+                        <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
                         <td class="align-middle"><button>Etat</button></td>
                     </tr>
                     @endforeach

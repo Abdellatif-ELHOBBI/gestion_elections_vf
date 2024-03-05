@@ -7,5 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Candidat extends Model
 {
+    protected $table = 'candidats';
+    public function personnel()
+    {
+        return $this->belongsTo(Personnel::class, 'id_personnel');
+    }
+    public function instance()
+    {
+        return $this->belongsTo(Instance::class, 'id_instance');
+    }
     use HasFactory;
 }

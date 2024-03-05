@@ -17,15 +17,11 @@ class PDFController extends Controller
     {
         //Insertion dans la table Candidat
         $pers = new Candidat();
-        $nom = $request->nom;
-        $prenom = $request->prenom;
-        $ppr = $request->n_som;
-        $grade = $request->grade;
+        $id_pers = $request->id_pers;
+        $id_ins = $request->id_ins;
 
-        $pers->nom = $nom;
-        $pers->prenom = $prenom;
-        $pers->ppr = $ppr;
-        $pers->id_grade = $grade;
+        $pers->id_personnel = $id_pers;
+        $pers->id_instance = $id_ins;
         $pers->save();
         
         // Récupérer les données de l'utilisateur

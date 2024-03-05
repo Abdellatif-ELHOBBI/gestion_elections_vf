@@ -102,7 +102,9 @@
                                     <div class="row">
                                         <div class="col-md-12 form-group">
                                             <input type="text" class="form-control" name="grade" id="subject"
-                                                placeholder="Subject" value="{{ $pers->grade->id }}">
+                                                placeholder="Subject" value="{{ $pers->grade->libelle }}">
+                                            <input type="hidden" name="id_pers" value="{{ $pers->id }}">
+                                            <input type="hidden" name="id_ins" value="1">
                                         </div>
                                     </div>
                                     <div class="row">
