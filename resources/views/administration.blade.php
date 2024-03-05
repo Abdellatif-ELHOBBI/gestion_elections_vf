@@ -175,10 +175,14 @@
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label for="grade">Grade</label>
-                                                                                    <select name="grade" class="form-control">
-                                                                                        <option value="1">PA</option>
-                                                                                        <option value="2">PH</option>
-                                                                                        <option value="3">PES</option>
+                                                                                    <select class="form-select"
+                                                                                        id="grade" name="grade">
+                                                                                        <option value="1">
+                                                                                            PA</option>
+                                                                                        <option value="2">PH
+                                                                                        </option>
+                                                                                        <option value="3">PES
+                                                                                        </option>
                                                                                     </select>
                                                                                 </div>
                                                                                 <div class="form-group">
