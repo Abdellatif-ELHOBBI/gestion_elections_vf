@@ -61,7 +61,7 @@
                     <div class="e-panel card">
                         <div class="card-body">
                             <div class="card-title">
-                                <h6 class="mr-2"><span>Users</span><small class="px-1">Be a wise leader</small></h6>
+                                <h6 class="mr-2"><span>La liste</span><small class="px-1">de Personnels</small></h6>
                             </div>
                             <div class="e-table">
                                 <div class="table-responsive table-lg mt-3">
