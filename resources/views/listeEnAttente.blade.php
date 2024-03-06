@@ -90,15 +90,15 @@
                                             <td class="align-middle">{{ $data->etat }}</td>
                                             <td class="text-center align-middle">
                                                 <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <form id="validationForm" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                    <form id="validationForm{{ $data->id }}" action="{{ route('update-etat', $data->id) }}" method="POST">
                                                         @csrf
                                                         <input type="hidden" name="action" value="valider">
-                                                        <button type="button" id="validationButton" class="btn btn-success">Accepter</button>
+                                                        <button type="submit" class="btn btn-success">Accepter</button>
                                                     </form>
-                                                    <form id="refusalForm" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                    <form id="refusalForm{{ $data->id }}" action="{{ route('update-etat', $data->id) }}" method="POST">
                                                         @csrf
                                                         <input type="hidden" name="action" value="refuser">
-                                                        <button type="button" id="refusalButton" class="btn btn-danger">Refuser</button>
+                                                        <button type="submit" class="btn btn-danger">Refuser</button>
                                                     </form>
                                                 </div>
                                             </td>
