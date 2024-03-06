@@ -250,7 +250,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <button onclick="showDeletePopup('{{ $data->id }}')">Delete Item</button>
+                                                            <button onclick="showDeletePopup('{{ $data->id }}')">Supprimer</button>
 
                                                             <div class="popup" id="popup">
                                                                 <div class="popup-content">
