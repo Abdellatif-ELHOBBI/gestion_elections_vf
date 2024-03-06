@@ -20,23 +20,31 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-Route::get('/login', [loginController::class , 'show'])->name('showLogin');
-Route::post('/login', [loginController::class , 'login'])->name('login');
-Route::get('/profile', [profileController::class , 'index'])->name('profile');
-Route::get('/administration', [administrationController::class , 'showAll'])->name('administration');
-Route::post('/administration', [administrationController::class , 'store'])->name('store');
-Route::get('/', function () {return view('welcome');} )->name('welcome');
-Route::get('/test', [testController::class , 'index'])->name('test');
-Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
-Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
-Route::get('/logout', [loginController::class, 'logout'])->name('logout');
-Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->name('delete.data');
-// Route::post('/update/{id}',  [administrationController::class , 'updateData'])->name('update.data');
-Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
-Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
-Route::get('/listeEnAttente', [listeEnAttenteController::class , 'show'])->name('listeEnAttente');
-Route::post('/candidat/{id}/update-etat', [listeEnAttenteController::class , 'updateEtat'])->name('update-etat');
+Route::middleware(['checkRole:sg'])->group(function () {
+    Route::get('/administration', [administrationController::class , 'showAll'])->name('administration');
+    Route::post('/administration', [administrationController::class , 'store'])->name('store');
+    Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->name('delete.data');
+    Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
+    Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
+    Route::get('/listeEnAttente', [listeEnAttenteController::class , 'show'])->name('listeEnAttente');
+    Route::post('/candidat/{id}/update-etat', [listeEnAttenteController::class , 'updateEtat'])->name('update-etat');
+    Route::get('/edit/{id}', [administrationController::class , 'edit'])->name('editUser');
+    Route::post('/update/{id}', [administrationController::class ,'update'])->name('updateUser');
 
-Route::get('/edit/{id}', [administrationController::class , 'edit'])->name('editUser');
-Route::post('/update/{id}', [administrationController::class ,'update'])->name('updateUser');
-// Route::delete('/delete/{id}', [administrationController::class ,'destroy'])->name('deleteUser');
+});
+
+Route::middleware(['checkRole:prof,admin'])->group(function () {
+    Route::get('/profile', [profileController::class , 'index'])->name('profile');
+    Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
+    Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
+});
+
+Route::middleware(['checkRole:sg,prof,admin'])->group(function () {
+    Route::get('/', function () {return view('welcome');} )->name('welcome');
+    Route::get('/test', [testController::class , 'index'])->name('test');
+    Route::get('/logout', [loginController::class, 'logout'])->name('logout');
+});
+
+    Route::get('/login', [loginController::class , 'show'])->name('showLogin');
+    Route::post('/login', [loginController::class , 'login'])->name('login');
+
