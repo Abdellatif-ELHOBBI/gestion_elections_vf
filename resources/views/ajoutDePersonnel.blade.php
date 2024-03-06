@@ -29,12 +29,15 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            <li><a class="dropdown-item" href="{{ route('administration') }}">Liste des Personnels</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demamnde en
-                                    attentes</a></li>
-                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                            <div class="notification">
+                                <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demandes en
+                                        attente</a>
+                                    <span class="badge">{{ $nombreDemandesEnAttente }}</span>
+                            </div>
+                            {{-- <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
+                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li> --}}
                         </ul>
                     </li>
                 </ul>

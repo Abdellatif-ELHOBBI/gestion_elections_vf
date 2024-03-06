@@ -2,15 +2,26 @@
 
 namespace App\Http\Controllers;
 use App\Models\Personnel;
+use App\Models\Candidat;
 
 use Illuminate\Http\Request;
 
 class ajoutDePersonnelController extends Controller
 {
+
+    public function nombreDemandesEnAttente() {
+        $nombreDemandes = Candidat::count();   
+        
+        return $nombreDemandes;
+    }
+
     public function show()
     {
-        return view('ajoutDePersonnel');
-    }
+        $nombreDemandesEnAttente = $this->nombreDemandesEnAttente(); 
+        return view('ajoutDePersonnel', ['nombreDemandesEnAttente' => $nombreDemandesEnAttente]);
+}
+       
+    
     public function store(Request $request){
         $nom = $request->nom;
         $prenom = $request->prenom;

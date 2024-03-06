@@ -31,11 +31,11 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            <li><a class="dropdown-item" href="{{ route('administration') }}">Liste des personnels</a>
                             </li>
-                            <li><a class="dropdown-item" href="#">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                            <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout de personnels</a>
+                            </li>
+                            
                         </ul>
                     </li>
                 </ul>
