@@ -8,7 +8,8 @@ class administrationController extends Controller
 {
 
     public function nombreDemandesEnAttente() {
-        $nombreDemandes = Candidat::count();   
+        $nombreDemandes = Candidat::where('etat', 'En attente')->count();
+        //$nombreDemandes = Candidat::count();   
         
         return $nombreDemandes;
     }
