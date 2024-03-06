@@ -21,11 +21,14 @@ class listeEnAttenteController extends Controller
     // Mettez à jour l'état en fonction de la requête
     if ($request->input('action') === 'valider') {
         $candidat->update(['etat' => 'validé']);
+        return redirect()->back()->with('successValidation', true);
     } elseif ($request->input('action') === 'refuser') {
         $candidat->update(['etat' => 'refusé']);
+        return redirect()->back()->with('successRefusal', true);
     }
-    return redirect()->back()->with('success', 'User updated successfully');
     
     // Redirigez l'utilisateur ou retournez une réponse JSON en fonction de vos besoins
 }
+
+    
 }
