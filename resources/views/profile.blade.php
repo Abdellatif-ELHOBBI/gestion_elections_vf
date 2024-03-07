@@ -38,6 +38,7 @@
                             <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
                             <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                            <li><a class="dropdown-item" href="{{ route('etatDemande') }}">Etat de la demande</a></li>
                         </ul>
                     </li>
                 </ul>
