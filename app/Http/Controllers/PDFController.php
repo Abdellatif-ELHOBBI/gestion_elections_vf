@@ -23,7 +23,7 @@ class PDFController extends Controller
         $id_ins = $request->id_ins;
         $etat = $request->etat;
         
-        $candidat_db = Candidat::where('id_personnel', $id_pers)->first();
+        $candidat_db = Candidat::where('id_personnel', $id_pers)->where('id_instance', $id_ins)->first();
         if(!$candidat_db || $candidat_db && $candidat_db->id_instance != $id_ins){  
             //Insertion dans la table Candidat
             $cand = new Candidat();
