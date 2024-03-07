@@ -59,6 +59,15 @@
 
                     <div class="e-table">
                         <div class="table-responsive table-lg mt-3">
+                            <div class="form-group">
+                                <label for="etat">Filtrer par état :</label>
+                                <select class="form-control" id="etat">
+                                    <option value="all">Tous</option>
+                                    <option value="En attente">En attente</option>
+                                    <option value="validé">Validé</option>
+                                    <option value="refusé">Refusé</option>
+                                </select>
+                            </div>
                             <table id="table-personnels" class="table table-bordered">
                                 <thead>
                                     <tr>
@@ -114,16 +123,6 @@
                             <div class="d-flex justify-content-center">
                                 {{ $datas->links('pagination::bootstrap-4') }}
                             </div>
-                            <div class="form-group">
-                                <label for="etat">Filtrer par état :</label>
-                                <select class="form-control" id="etat">
-                                    <option value="all">Tous</option>
-                                    <option value="En attente">En attente</option>
-                                    <option value="validé">Validé</option>
-                                    <option value="refusé">Refusé</option>
-                                </select>
-                            </div>
-
                         </div>
                     </div>
                 </div>
