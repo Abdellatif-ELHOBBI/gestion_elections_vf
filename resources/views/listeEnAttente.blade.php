@@ -35,7 +35,7 @@
                             </li>
                             <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout de personnels</a>
                             </li>
-                            
+
                         </ul>
                     </li>
                 </ul>
@@ -55,9 +55,11 @@
                     <div class="card-title">
                         <h6 class="mr-2"><span>La liste</span><small class="px-1">des demandes</small></h6>
                     </div>
+
+
                     <div class="e-table">
                         <div class="table-responsive table-lg mt-3">
-                            <table class="table table-bordered">
+                            <table id="table-personnels" class="table table-bordered">
                                 <thead>
                                     <tr>
                                         <th class="text-nowrap align-middle">Nom</th>
@@ -73,13 +75,16 @@
                                 </thead>
                                 <tbody>
                                     @foreach ($datas as $data)
-                                        <tr>
+                                        <tr class="{{ strtolower($data->etat) }}">
                                             <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->nom }}</span></td>
+                                                <span>{{ $data->personnel->nom }}</span>
+                                            </td>
                                             <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->prenom }}</span></td>
+                                                <span>{{ $data->personnel->prenom }}</span>
+                                            </td>
                                             <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->ppr }}</span></td>
+                                                <span>{{ $data->personnel->ppr }}</span>
+                                            </td>
                                             <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
@@ -87,96 +92,124 @@
                                             <td class="align-middle">{{ $data->etat }}</td>
                                             <td class="text-center align-middle">
                                                 <div class="btn-group" role="group" aria-label="Basic example">
-                                                    <form id="validationForm{{ $data->id }}" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                    <form id="validationForm{{ $data->id }}"
+                                                        action="{{ route('update-etat', $data->id) }}" method="POST">
                                                         @csrf
                                                         <input type="hidden" name="action" value="valider">
                                                         <button type="submit" class="btn btn-success">Accepter</button>
                                                     </form>
-                                                    <form id="refusalForm{{ $data->id }}" action="{{ route('update-etat', $data->id) }}" method="POST">
+                                                    <form id="refusalForm{{ $data->id }}"
+                                                        action="{{ route('update-etat', $data->id) }}" method="POST">
                                                         @csrf
                                                         <input type="hidden" name="action" value="refuser">
                                                         <button type="submit" class="btn btn-danger">Refuser</button>
                                                     </form>
                                                 </div>
                                             </td>
-                                            
                                         </tr>
                                     @endforeach
+
                                 </tbody>
                             </table>
                             <div class="d-flex justify-content-center">
                                 {{ $datas->links('pagination::bootstrap-4') }}
                             </div>
+                            <div class="form-group">
+                                <label for="etat">Filtrer par état :</label>
+                                <select class="form-control" id="etat">
+                                    <option value="all">Tous</option>
+                                    <option value="En attente">En attente</option>
+                                    <option value="validé">Validé</option>
+                                    <option value="refusé">Refusé</option>
+                                </select>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-<!-- Modal de succès pour la validation -->
-<div class="modal fade" id="successValidationModal" tabindex="-1" aria-labelledby="successValidationModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="successValidationModalLabel">Validation réussie</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
+    <!-- Modal de succès pour la validation -->
+    <div class="modal fade" id="successValidationModal" tabindex="-1" aria-labelledby="successValidationModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successValidationModalLabel">Validation réussie</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Votre validation a été effectuée avec succès.
+                </div>
+            </div>
         </div>
-        <div class="modal-body">
-          Votre validation a été effectuée avec succès.
-        </div>
-      </div>
     </div>
-  </div>
-  
-  <!-- Modal de succès pour le refus -->
-  <div class="modal fade" id="successRefusalModal" tabindex="-1" aria-labelledby="successRefusalModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="successRefusalModalLabel">Refus réussi</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
+
+    <!-- Modal de succès pour le refus -->
+    <div class="modal fade" id="successRefusalModal" tabindex="-1" aria-labelledby="successRefusalModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successRefusalModalLabel">Refus réussi</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    Votre refus a été effectué avec succès.
+                </div>
+            </div>
         </div>
-        <div class="modal-body">
-          Votre refus a été effectué avec succès.
-        </div>
-      </div>
     </div>
-  </div>
-  
 
-  <script>
-    // JavaScript pour afficher le modal de succès de la validation
-    document.getElementById('validationButton').addEventListener('click', function() {
-        $('#successValidationModal').modal('show');
-        $('#validationForm').submit(); // Soumettre le formulaire après avoir affiché le modal
-    });
+    <script>
+        document.getElementById('etat').addEventListener('change', function() {
+            var selectedValue = this.value;
+            var rows = document.querySelectorAll('#table-personnels tbody tr');
+            rows.forEach(function(row) {
+                if (selectedValue === 'all' || row.classList.contains(selectedValue)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
 
-    // JavaScript pour afficher le modal de succès du refus
-    document.getElementById('refusalButton').addEventListener('click', function() {
-        $('#successRefusalModal').modal('show');
-        $('#refusalForm').submit(); // Soumettre le formulaire après avoir affiché le modal
-    });
-
-</script>
-<script>
-    $(document).ready(function() {
-        @if(session('successValidation'))
+    <script>
+        // JavaScript pour afficher le modal de succès de la validation
+        document.getElementById('validationButton').addEventListener('click', function() {
             $('#successValidationModal').modal('show');
-        @elseif(session('successRefusal'))
+            $('#validationForm').submit(); // Soumettre le formulaire après avoir affiché le modal
+        });
+
+        // JavaScript pour afficher le modal de succès du refus
+        document.getElementById('refusalButton').addEventListener('click', function() {
             $('#successRefusalModal').modal('show');
-        @endif
-    });
-</script>
+            $('#refusalForm').submit(); // Soumettre le formulaire après avoir affiché le modal
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            @if (session('successValidation'))
+                $('#successValidationModal').modal('show');
+            @elseif (session('successRefusal'))
+                $('#successRefusalModal').modal('show');
+            @endif
+        });
+    </script>
+
+
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+
 </body>
 
 </html>

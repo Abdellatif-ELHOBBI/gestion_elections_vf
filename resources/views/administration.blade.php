@@ -65,10 +65,25 @@
                         <div class="card-body">
                             <div class="card-title">
                                 <h6 class="mr-2"><span>La liste</span><small class="px-1">de Personnels</small></h6>
+                                <th class="text-nowrap align-middle"><button class="sort-btn" data-column="9">Trier par département</button></th>
+
+                                <button class="filter-btn" data-filter-type="9" data-filter-value="all">Tous les départements</button>
+                                <button class="filter-btn" data-filter-type="9" data-filter-value="Mecatronique">Mecatronique</button>
+                                <button class="filter-btn" data-filter-type="9" data-filter-value="Gestion">Gestion</button>
+                                <!-- Ajoutez des boutons pour d'autres types de départements si nécessaire -->
+                                
+                                <button class="filter-btn" data-filter-type="10" data-filter-value="all">Tous les diplômes</button>
+                                <button class="filter-btn" data-filter-type="10" data-filter-value="Doctorat">Doctorat</button>
+                                <button class="filter-btn" data-filter-type="10" data-filter-value="DTS">DTS</button>
+                                <!-- Ajoutez des boutons pour d'autres types de diplômes si nécessaire -->
+                                
+                               
+
+
                             </div>
                             <div class="e-table">
                                 <div class="table-responsive table-lg mt-3">
-                                    <table class="table table-bordered">
+                                    <table id="table-personnels" class="table table-bordered">
                                         <thead>
                                             <tr>
                                                 <th class="text-nowrap align-middle">Nom</th>
@@ -91,11 +106,14 @@
                                                 <tr>
 
                                                     <td class="text-nowrap align-middle">
-                                                        <span>{{ $data->nom }}</span></td>
+                                                        <span>{{ $data->nom }}</span>
+                                                    </td>
                                                     <td class="text-nowrap align-middle">
-                                                        <span>{{ $data->prenom }}</span></td>
+                                                        <span>{{ $data->prenom }}</span>
+                                                    </td>
                                                     <td class="text-nowrap align-middle">
-                                                        <span>{{ $data->ppr }}</span></td>
+                                                        <span>{{ $data->ppr }}</span>
+                                                    </td>
 
                                                     <td class="align-middle">{{ $data->sexe }}</td>
                                                     <td class="align-middle">{{ $data->datenaisf }}</td>
@@ -370,6 +388,54 @@
             window.location.href = '{{ url('delete') }}/' + userId; // Use url() to generate the correct URL
         }
     </script>
+  <script>
+    $(document).ready(function() {
+        // Fonction de tri générique
+        $('.sort-btn').on('click', function() {
+            var column = $(this).data('column');
+            var table = $('#table-personnels');
+            var rows = table.find('tr:gt(0)').toArray().sort(comparer(column));
+            this.asc = !this.asc;
+            if (!this.asc) {
+                rows = rows.reverse();
+            }
+            for (var i = 0; i < rows.length; i++) {
+                table.append(rows[i]);
+            }
+        });
+
+        // Fonction de comparaison générique pour le tri par colonne
+        function comparer(column) {
+            return function(a, b) {
+                var valA = $(a).find('td:eq(' + column + ')').text().toUpperCase();
+                var valB = $(b).find('td:eq(' + column + ')').text().toUpperCase();
+                if (valA < valB) {
+                    return -1;
+                }
+                if (valA > valB) {
+                    return 1;
+                }
+                return 0;
+            };
+        }
+
+        // Fonction de filtrage par département et par diplôme
+        $('.filter-btn').on('click', function() {
+            var filterType = $(this).data('filter-type');
+            var filterValue = $(this).data('filter-value');
+            var table = $('#table-personnels');
+            table.find('tr').each(function() {
+                var currentData = $(this).find('td:eq(' + filterType + ')').text().trim();
+                if (filterValue === 'all' || currentData === filterValue) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+    });
+</script>
+
 
 </body>
 
