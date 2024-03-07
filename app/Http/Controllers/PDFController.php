@@ -42,16 +42,16 @@ class PDFController extends Controller
         if($id_ins == 1){
             switch ($data->grade->libelle) {
                 case 'PA':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/etab_PA.pdf');
                     break;
                 case 'PH':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/etab_PH.pdf');
                     break;
                 case 'PES':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/etab_PES.pdf');
                     break;
-                case 'administrateur':
-                    $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
+                case 'admin':
+                    $cheminFichier = public_path('storage/pdf/etab_ADMIN.pdf');
                     break;
             }
         }
@@ -59,16 +59,16 @@ class PDFController extends Controller
         if($id_ins == 2){
             switch ($data->grade->libelle) {
                 case 'PA':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/univ_PA.pdf');
                     break;
                 case 'PH':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/univ_PH.pdf');
                     break;
                 case 'PES':
-                    $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
+                    $cheminFichier = storage_path('app/public/pdf/univ_PH.pdf');
                     break;
                 case 'administrateur':
-                    $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
+                    $cheminFichier = public_path('storage/pdf/univ_ADMIN.pdf');
                     break;
             }
         }
@@ -87,7 +87,7 @@ class PDFController extends Controller
         $pdf->useTemplate($tplIdx);
 
         $pdf->SetFont('freeserif', '', 12);
-        $pdf->SetXY(93, 87); 
+        $pdf->SetXY(89, 97); 
         $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
 
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
