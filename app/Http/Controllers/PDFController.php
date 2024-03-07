@@ -15,45 +15,68 @@ class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
-        //Insertion dans la table Candidat
-        $pers = new Candidat();
-        $id_pers = $request->id_pers;
-        $id_ins = $request->id_ins;
-        $etat = $request->etat;
-
-        $pers->id_personnel = $id_pers;
-        $pers->id_instance = $id_ins;
-        $pers->etat = $etat;
-        $pers->save();
-        
         // Récupérer les données de l'utilisateur
         $nom = $request->nom;
         $prenom = $request->prenom;
         $ppr = $request->n_som;
-
+        $id_pers = $request->id_pers;
+        $id_ins = $request->id_ins;
+        $etat = $request->etat;
+        
+        $candidat_db = Candidat::where('id_personnel', $id_pers)->first();
+        if(!$candidat_db || $candidat_db && $candidat_db->id_instance != $id_ins){  
+            //Insertion dans la table Candidat
+            $cand = new Candidat();
+            $cand->id_personnel = $id_pers;
+            $cand->id_instance = $id_ins;
+            $cand->etat = $etat;
+            $cand->save();
+        }
+        
         // Récupérer les informations de l'utilisateur depuis la base de données
         $data = Personnel::where('ppr', $ppr)->first();
 
         // Déterminer le chemin du fichier PDF en fonction du grade de l'utilisateur
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";
+        if($id_ins == 1){
+            switch ($data->grade->libelle) {
+                case 'PA':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
+                    break;
+                case 'PH':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
+                    break;
+                case 'PES':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
+                    break;
+                case 'administrateur':
+                    $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
+                    break;
+            }
+        }
 
-        switch ($data->grade->libelle) {
-            case 'PA':
-                $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
-                break;
-            case 'PH':
-                $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
-                break;
-            case 'PES':
-                $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
-                break;
-            case 'TECH':
-                $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
-                break;
-            default:
-                // Traiter le cas où le grade n'est pas géré
-                break;
+        if($id_ins == 2){
+            switch ($data->grade->libelle) {
+                case 'PA':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_pa.pdf');
+                    break;
+                case 'PH':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_ph.pdf');
+                    break;
+                case 'PES':
+                    $cheminFichier = storage_path('app/public/pdf/pdf_pes.pdf');
+                    break;
+                case 'administrateur':
+                    $cheminFichier = public_path('storage/pdf/pdf_tech.pdf');
+                    break;
+            }
+        }
+
+        if($id_ins == 3){
+        }
+
+        if($id_ins == 4){
         }
 
         // Créer un nouveau fichier PDF en ajoutant les informations de l'utilisateur

@@ -9,8 +9,6 @@ class administrationController extends Controller
 
     public function nombreDemandesEnAttente() {
         $nombreDemandes = Candidat::where('etat', 'En attente')->count();
-        //$nombreDemandes = Candidat::count();   
-        
         return $nombreDemandes;
     }
 
@@ -20,13 +18,14 @@ class administrationController extends Controller
     return view('administration', ['datas' => $datas, 'nombreDemandesEnAttente' => $nombreDemandesEnAttente]);
 }
    
-   
     public function deleteData($id) {
-        $data = Personnel::find($id);
-        if (!$data) {
+        $cand = Candidat::where('id_personnel', $id)->first();
+        $pers = Personnel::find($id);
+        if (!$pers && !$cand) {
             return redirect()->back()->with('error', 'Données introuvables.');
         }
-        $data->delete();
+        $cand->delete();
+        $pers->delete();
         return redirect()->back()->with('success', 'Données supprimées avec succès.');
     }
 

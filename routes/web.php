@@ -7,6 +7,7 @@ use App\Http\Controllers\testController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\ajoutDePersonnelController;
 use App\Http\Controllers\conseilEtablissementController;
+use App\Http\Controllers\conseilUniversiteController;
 use App\Http\Controllers\listeEnAttenteController;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +37,7 @@ Route::middleware(['checkRole:sg'])->group(function () {
 Route::middleware(['checkRole:prof,admin'])->group(function () {
     Route::get('/profile', [profileController::class , 'index'])->name('profile');
     Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
+    Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
 });
 
