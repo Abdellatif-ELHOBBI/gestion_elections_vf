@@ -10,10 +10,10 @@ class ajoutDePersonnelController extends Controller
 {
 
     public function nombreDemandesEnAttente() {
-        $nombreDemandes = Candidat::count();   
-        
+        $nombreDemandes = Candidat::where('etat', 'En attente')->count();
         return $nombreDemandes;
     }
+
 
     public function show()
     {

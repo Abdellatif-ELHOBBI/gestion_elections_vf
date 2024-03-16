@@ -53,53 +53,46 @@
             <div class="e-panel card">
                 <div class="card-body">
                     <div class="card-title">
-                        <h6 class="mr-2"><span>La liste</span><small class="px-1">des demandes</small></h6>
+                        <h2 class="mb-4">Liste des demandes</h2>
+                        <div class="form-group">
+                            <label for="etat" class="form-label">Filtrer par état :</label>
+                            <select class="form-control filter-select" id="etat">
+                                <option value="all">Tous</option>
+                                <option value="En attente">En attente</option>
+                                <option value="validé">Validé</option>
+                                <option value="refusé">Refusé</option>
+                            </select>
+                        </div>
                     </div>
-
-
+    
                     <div class="e-table">
                         <div class="table-responsive table-lg mt-3">
-                            <div class="form-group">
-                                <label for="etat">Filtrer par état :</label>
-                                <select class="form-control" id="etat">
-                                    <option value="all">Tous</option>
-                                    <option value="En attente">En attente</option>
-                                    <option value="validé">Validé</option>
-                                    <option value="refusé">Refusé</option>
-                                </select>
-                            </div>
                             <table id="table-personnels" class="table table-bordered">
-                                <thead>
+                                <thead class="table-light">
                                     <tr>
                                         <th class="text-nowrap align-middle">Nom</th>
                                         <th class="text-nowrap align-middle">Prénom</th>
                                         <th class="text-nowrap align-middle">PPR</th>
                                         <th class="text-nowrap align-middle">Grade</th>
                                         <th class="text-nowrap align-middle">Date de recrutement ESTBM</th>
-                                        <th class="text-nowrap align-middle">Date de recrutment Minister</th>
-                                        <th class="text-nowrap align-middle">Instance</th>
-                                        <th class="text-nowrap align-middle">Etat</th>
-                                        <th class="text-nowrap align-middle">Validation</th>
+                                        <th class="text-nowrap align-middle">Date de recrutement Minister</th>
+                                        <th class="text-nowrap align-middle" >Instance</th>
+                                        <th class="text-nowrap align-middle">État</th>
+                                        <th class="text-nowrap align-middle" >Validation</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($datas as $data)
                                         <tr class="{{ strtolower($data->etat) }}">
-                                            <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->nom }}</span>
-                                            </td>
-                                            <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->prenom }}</span>
-                                            </td>
-                                            <td class="text-nowrap align-middle">
-                                                <span>{{ $data->personnel->ppr }}</span>
-                                            </td>
+                                            <td class="align-middle">{{ $data->personnel->nom }}</td>
+                                            <td class="align-middle">{{ $data->personnel->prenom }}</td>
+                                            <td class="align-middle">{{ $data->personnel->ppr }}</td>
                                             <td class="align-middle">{{ $data->personnel->grade->libelle }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_estbm }}</td>
                                             <td class="align-middle">{{ $data->personnel->date_rec_minis }}</td>
                                             <td class="align-middle">{{ $data->instance->libelle_arb }}</td>
                                             <td class="align-middle">{{ $data->etat }}</td>
-                                            <td class="text-center align-middle">
+                                            <td class="text-center">
                                                 <div class="btn-group" role="group" aria-label="Basic example">
                                                     <form id="validationForm{{ $data->id }}"
                                                         action="{{ route('update-etat', $data->id) }}" method="POST">
@@ -117,7 +110,6 @@
                                             </td>
                                         </tr>
                                     @endforeach
-
                                 </tbody>
                             </table>
                             <div class="d-flex justify-content-center">
@@ -129,6 +121,7 @@
             </div>
         </div>
     </div>
+    
     <!-- Modal de succès pour la validation -->
     <div class="modal fade" id="successValidationModal" tabindex="-1" aria-labelledby="successValidationModalLabel"
         aria-hidden="true">
@@ -164,7 +157,6 @@
             </div>
         </div>
     </div>
-
     <script>
         document.getElementById('etat').addEventListener('change', function() {
             var selectedValue = this.value;

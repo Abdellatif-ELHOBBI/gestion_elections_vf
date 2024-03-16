@@ -11,10 +11,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/conseilEtablissementStyle.css') }}">
 </head>
+
 <body>
     @if (session('pers'))
         {{ session('pers')->attribut }}
     @endif
+   
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="#"><img src="https://estbm.ac.ma/web/img/logo.png" alt="Logo"></a>
@@ -55,7 +57,28 @@
         $dateActuelle = Date::now();
         $dateFormatee = $dateActuelle->format('Y-m-d H:i:s');
     @endphp
-    @if (
+   @if ($datas->etat == 'validé')
+   <div class="wrap">
+    <div class="modal js-modal">
+      <div class="modal-image">
+        <svg viewBox="0 0 32 32" style="fill:#48DB71"><path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path></svg>
+      </div>
+      <h1></h1>
+      <p>votre demande a validé</p>
+    </div>
+  </div>
+   <script>
+       // Afficher le message et désactiver le bouton de téléchargement
+       document.getElementById('validMessage').style.display = 'block';
+       document.getElementById('downloadBtn').disabled = true;
+   </script>
+   <style>
+    .content {
+    
+}
+   </style>
+   @endif
+   @if (
         ($pers->status == 'prof' && $pers->grade->libelle == 'PA' && $dureedansest->diffInYears(now()) >= 2) ||
             ($pers->status == 'prof' && $pers->grade->libelle == 'PH' && $dureedansest->diffInYears(now()) >= 1) ||
             ($pers->status == 'prof' && $pers->grade->libelle == 'PES' && $dureedansest->diffInYears(now()) >= 1) ||
@@ -72,6 +95,7 @@
                                 <p><img src="https://preview.colorlib.com/theme/bootstrap/contact-form-16/images/undraw-contact.svg"
                                         alt="Image" class="img-fluid"></p>
                             </div>
+                           
                             <div class="col-md-6">
                                 <form class="mb-5" action="{{ route('pdf') }}" method="post" >
                                     @csrf
@@ -104,7 +128,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
-                                            <input type="submit" value="Télécharger"
+                                            <input type="submit" id="downloadBtn" value="Télécharger"
                                                 class="btn btn-primary rounded-0 py-2 px-4">
                                             <span class="submitting"></span>
                                         </div>
@@ -118,10 +142,108 @@
         </div>
         
     @else
-        <div class="alert alert-info" role="alert">
+        <div class="alert alert-info" role="alert" style="display: none;">
             Votre candidature ne pourra pas être soumise car vous n'avez pas les conditions requises.
         </div>
     @endif
+
+    <script>// External JS: JS Helper Functions
+        // External JS: Dynamics JS
+        
+        var btnOpen = select('.js-open');
+        var btnClose = select('.js-close');
+        var modal = select('.js-modal');
+        var modalChildren = modal.children;
+        
+        function hideModal() {
+          dynamics.animate(modal, {
+            opacity: 0,
+            translateY: 100
+          }, {
+            type: dynamics.spring,
+            frequency: 50,
+            friction: 600,
+            duration: 1500
+          });
+        }
+        
+        function showModal() {
+          // Define initial properties
+          dynamics.css(modal, {
+            opacity: 0,
+            scale: .5
+          });
+          
+          // Animate to final properties
+          dynamics.animate(modal, {
+            opacity: 1,
+            scale: 1
+          }, {
+            type: dynamics.spring,
+            frequency: 300,
+            friction: 400,
+            duration: 1000
+          });
+        }
+        
+        function showBtn() {
+          dynamics.css(btnOpen, {
+            opacity: 0
+          });
+          
+          dynamics.animate(btnOpen, {
+            opacity: 1
+          }, {
+            type: dynamics.spring,
+            frequency: 300,
+            friction: 400,
+            duration: 800
+          });
+        }
+        
+        function showModalChildren() {
+          // Animate each child individually
+          for(var i=0; i<modalChildren.length; i++) {
+            var item = modalChildren[i];
+            
+            // Define initial properties
+            dynamics.css(item, {
+              opacity: 0,
+              translateY: 30
+            });
+        
+            // Animate to final properties
+            dynamics.animate(item, {
+              opacity: 1,
+              translateY: 0
+            }, {
+              type: dynamics.spring,
+              frequency: 300,
+              friction: 400,
+              duration: 1000,
+              delay: 100 + i * 40
+            });
+          } 
+        }
+        
+        function toggleClasses() {
+          toggleClass(btnOpen, 'is-active');
+          toggleClass(modal, 'is-active');
+        }
+        
+        // Open nav when clicking sandwich button
+        btnOpen.addEventListener('click', function(e) {
+          toggleClasses();
+          showModal();
+          showModalChildren();
+        });
+        
+        // Open nav when clicking sandwich button
+        btnClose.addEventListener('click', function(e) {
+          hideModal();
+          dynamics.setTimeout(toggleClasses, 500);
+          dynamics.setTimeout(showBtn, 500);
+        });</script>
     <script src="js/jquery-3.3.1.min.js"></script>
     <script src="js/popper.min.js"></script>
     <script src="js/bootstrap.min.js"></script>
