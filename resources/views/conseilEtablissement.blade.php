@@ -35,7 +35,7 @@
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
                             <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
                         </ul>
                     </li>
@@ -57,7 +57,7 @@
         $dateActuelle = Date::now();
         $dateFormatee = $dateActuelle->format('Y-m-d H:i:s');
     @endphp
-   @if ($datas->etat == 'validé')
+   {{-- @if ($datas->etat == 'validé')
    <div class="wrap">
     <div class="modal js-modal">
       <div class="modal-image">
@@ -77,7 +77,7 @@
     
 }
    </style>
-   @endif
+   @endif --}}
    @if (
         ($pers->status == 'prof' && $pers->grade->libelle == 'PA' && $dureedansest->diffInYears(now()) >= 2) ||
             ($pers->status == 'prof' && $pers->grade->libelle == 'PH' && $dureedansest->diffInYears(now()) >= 1) ||
@@ -97,7 +97,7 @@
                             </div>
                            
                             <div class="col-md-6">
-                                <form class="mb-5" action="{{ route('pdf') }}" method="post" >
+                                <form class="mb-5" action="{{ route('PdfConseilEtablissementController') }}" method="post" >
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-12 form-group">

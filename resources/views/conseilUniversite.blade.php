@@ -32,8 +32,8 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
-                            <li><a class="dropdown-item" href="#">مجلس المؤسسة</a></li>
-                            <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a></li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a></li>
                             <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
                         </ul>
                     </li>
@@ -73,7 +73,7 @@
                                         alt="Image" class="img-fluid"></p>
                             </div>
                             <div class="col-md-6">
-                                <form class="mb-5" action="{{ route('pdf') }}" method="post" >
+                                <form class="mb-5" action="{{ route('PdfConseilUniversiteController') }}" method="post" >
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-12 form-group">
