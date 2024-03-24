@@ -36,7 +36,7 @@
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
                             <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
                             <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li>
+                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">رؤساء الشعب</a></li>
                         </ul>
                     </li>
                 </ul>
