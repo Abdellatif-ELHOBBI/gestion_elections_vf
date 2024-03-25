@@ -48,7 +48,7 @@ class PdfConseilUniversiteController extends Controller
                 $cheminFichier = storage_path('app/public/pdf/univ_PH.pdf');
                 break;
             case 'PES':
-                $cheminFichier = storage_path('app/public/pdf/univ_PH.pdf');
+                $cheminFichier = storage_path('app/public/pdf/univ_PES.pdf');
                 break;
             case 'administrateur':
                 $cheminFichier = public_path('storage/pdf/univ_ADMIN.pdf');
