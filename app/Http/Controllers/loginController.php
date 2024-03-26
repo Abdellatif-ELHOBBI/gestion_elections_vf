@@ -19,7 +19,7 @@ class loginController extends Controller
     }
     public function login(Request $request)
     {
-        
+        // dd($request->all());
         
         
         
@@ -36,18 +36,12 @@ class loginController extends Controller
                 if($pers->status == "sg"){
                     return redirect()->route('administration');
                 }
-                return redirect()->route('profile');
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
+                elseif($pers->status == "admin") {
+                    return redirect()->route('profile');
+                }
+                else{
+                    return redirect()->route('profile');
+                }     
             }
         } else {
             return back()->withErrors([
