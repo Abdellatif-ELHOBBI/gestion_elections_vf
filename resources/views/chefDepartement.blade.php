@@ -65,7 +65,7 @@
                     <svg viewBox="0 0 32 32" style="fill:#48DB71"><path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path></svg>
                 </div>
                 <h1></h1>
-                <p>votre demande a validé</p>
+                <p>votre demande est validée</p>
             </div>
         </div>
         <script>
@@ -77,6 +77,9 @@
         
             }
         </style>
+         <?php
+         exit;
+         ?>
     @endif
     @endif
     @if ($pers->status == 'prof')
