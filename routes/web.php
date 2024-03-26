@@ -14,6 +14,8 @@ use App\Http\Controllers\PdfConseilEtablissementController;
 use App\Http\Controllers\PdfConseilUniversiteController;
 use App\Http\Controllers\commissionScientifiqueController;
 use App\Http\Controllers\PdfCommissionScientifiqueController;
+use App\Http\Controllers\PdfchefDepartementController;
+use App\Http\Controllers\chefDepartementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,6 +51,9 @@ Route::middleware(['checkRole:prof,admin'])->group(function () {
     Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
     Route::get('/commissionScientifique', [commissionScientifiqueController::class , 'showCommission'])->name('commissionScientifique');
     Route::post('/PdfCommissionScientifiqueController', [PdfCommissionScientifiqueController::class, 'ajouterInformations'])->name('PdfCommissionScientifiqueController');
+    Route::get('/chefDepartement', [chefDepartementController::class , 'showDepartement'])->name('chefDepartement');
+    Route::post('/PdfchefDepartementController', [PdfchefDepartementController::class, 'ajouterInformations'])->name('PdfchefDepartementController');
+
 });
 
 // Route::middleware(['checkRole:prof'])->group(function () {
