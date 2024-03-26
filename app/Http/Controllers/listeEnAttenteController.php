@@ -18,7 +18,7 @@ class listeEnAttenteController extends Controller
 {
     $candidat = Candidat::findOrFail($id);
     
-    // Mettez à jour l'état en fonction de la requête
+    
     if ($request->input('action') === 'valider') {
         $candidat->update(['etat' => 'validé']);
         return redirect()->back()->with('successValidation', true);
@@ -27,7 +27,7 @@ class listeEnAttenteController extends Controller
         return redirect()->back()->with('successRefusal', true);
     }
     
-    // Redirigez l'utilisateur ou retournez une réponse JSON en fonction de vos besoins
+    
 }
 
     

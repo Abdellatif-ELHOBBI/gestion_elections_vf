@@ -28,29 +28,7 @@ class administrationController extends Controller
         $pers->delete();
         return redirect()->back()->with('success', 'Données supprimées avec succès.');
     }
-
-    // public function updateData(Request $request, $id) {
-    //     dd($request->user_id);
         
-    //     $data = Personnel::find($id);
-    //     if (!$data) {
-    //         return redirect()->back()->with('error', 'Données introuvables.');
-    //     }
-    
-      
-    //     $data->nom = $request->input('nom');
-    //     $data->prenom = $request->input('prenom');
-    //     $data->ppr = $request->input('ppr');
-    //     $data->sexe = $request->input('sexe'); 
-    //     $data->datenaisf = $request->input('datenaisf');
-    //     $data->email = $request->input('email');
-    //     $data->date_rec_estbm = $request->input('date_rec_estbm');
-    //     $data->echelle = $request->input('echelle');
-    
-    //     $data->save();
-    //     return redirect()->back()->with('success', 'Données mises à jour avec succès.');
-    // }
-    
     public function edit($id)
     {
         $user = Personnel::find($id);
@@ -59,10 +37,10 @@ class administrationController extends Controller
 
     public function update(Request $request, $id)
     {
-        // Retrieve the user by ID
+        
         $user = Personnel::findOrFail($id);
 
-        // Update user's information with the data from the request
+        
         $user->nom = $request->input('nom');
         $user->prenom = $request->input('prenom');
         $user->ppr = $request->input('ppr');
@@ -76,20 +54,20 @@ class administrationController extends Controller
         $user->id_diplome = $request->input('diplome');
         $user->id_specialite = $request->input('specialite');
 
-        // Save the updated user
+        
         $user->save();
 
-        // Redirect back or wherever you want after the update
+        
         return redirect()->back()->with('success', 'User updated successfully');
     }
 
-    // public function destroy($id)
-    // {
-    //     $user = Personnel::find($id);
-    //     $user->delete();
+    
+    
+    
+    
         
-    //     return redirect()->back()->with('success', 'User deleted successfully');
-    // }
+    
+    
 
     
     

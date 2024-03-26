@@ -19,10 +19,10 @@ class loginController extends Controller
     }
     public function login(Request $request)
     {
-        //$request->validate([
-        //  'cin' => 'required|string|max:8', // Ajoutez vos règles spécifiques si nécessaire
-        //  'n_som' => 'required|string|max:10', // Ajoutez vos règles spécifiques si nécessaire
-        //]);
+        
+        
+        
+        
         $user_email = $request->email;
         $user_n_som = $request->n_som;
         $user = Personnel::where('ppr', $user_n_som)->where('email', $user_email)->first();
@@ -36,18 +36,18 @@ class loginController extends Controller
                 if($pers->status == "sg"){
                     return redirect()->route('administration');
                 }
-                return redirect()->route('profile');//->with('pers', $pers);
-                //return redirect()->route('test')->with('pers', $pers);
-                // if ($user->status == 'prof') {
-                // }
-                // elseif($user->status == 'admin'){
-                //     $request->session()->regenerate();
-                //     return redirect()->route('crud');//->with('crud');
-                // }
-                // else {
-                //     $request->session()->regenerate();
-                //     return redirect()->route('welcome');
-                // }
+                return redirect()->route('profile');
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
             }
         } else {
             return back()->withErrors([
@@ -57,7 +57,7 @@ class loginController extends Controller
     }
 
     public function logout(){
-        // Session::flush();
+        
         session()->flush();
          Auth::logout();
         return to_route('login');

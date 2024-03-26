@@ -15,7 +15,7 @@ class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
-        // Récupérer les données de l'utilisateur
+        
         $nom = $request->nom;
         $prenom = $request->prenom;
         $ppr = $request->n_som;
@@ -25,7 +25,7 @@ class PDFController extends Controller
         
         $candidat_db = Candidat::where('id_personnel', $id_pers)->where('id_instance', $id_ins)->first();
         if(!$candidat_db || $candidat_db && $candidat_db->id_instance != $id_ins){  
-            //Insertion dans la table Candidat
+            
             $cand = new Candidat();
             $cand->id_personnel = $id_pers;
             $cand->id_instance = $id_ins;
@@ -33,10 +33,10 @@ class PDFController extends Controller
             $cand->save();
         }
         
-        // Récupérer les informations de l'utilisateur depuis la base de données
+        
         $data = Personnel::where('ppr', $ppr)->first();
 
-        // Déterminer le chemin du fichier PDF en fonction du grade de l'utilisateur
+        
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";
         if($id_ins == 1){
@@ -79,7 +79,7 @@ class PDFController extends Controller
         if($id_ins == 4){
         }
 
-        // Créer un nouveau fichier PDF en ajoutant les informations de l'utilisateur
+        
         $pdf = new Fpdi();
         $pdf->setSourceFile($cheminFichier);
         $tplIdx = $pdf->importPage(1);
@@ -93,7 +93,7 @@ class PDFController extends Controller
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
         $pdf->Output($cheminNouveauFichier, 'F');
 
-        // Télécharger le nouveau fichier PDF
+        
         return response()->download($cheminNouveauFichier, $nomFichier, [
             'Content-Type' => 'application/pdf',
         ]);
