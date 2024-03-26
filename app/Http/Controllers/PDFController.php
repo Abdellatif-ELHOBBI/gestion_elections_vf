@@ -1,16 +1,9 @@
 <?php
-
-
-
 namespace App\Http\Controllers;
-
 use App\Models\Candidat;
 use App\Models\Personnel;
-
 use Illuminate\Http\Request;
 use setasign\Fpdi\Tcpdf\Fpdi;
-
-
 class PDFController extends Controller
 {
     public function ajouterInformations(Request $request)
@@ -35,7 +28,6 @@ class PDFController extends Controller
         
         
         $data = Personnel::where('ppr', $ppr)->first();
-
         
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";
@@ -55,7 +47,6 @@ class PDFController extends Controller
                     break;
             }
         }
-
         if($id_ins == 2){
             switch ($data->grade->libelle) {
                 case 'PA':
@@ -72,32 +63,24 @@ class PDFController extends Controller
                     break;
             }
         }
-
         if($id_ins == 3){
         }
-
         if($id_ins == 4){
         }
-
         
         $pdf = new Fpdi();
         $pdf->setSourceFile($cheminFichier);
         $tplIdx = $pdf->importPage(1);
         $pdf->addPage();
         $pdf->useTemplate($tplIdx);
-
         $pdf->SetFont('freeserif', '', 12);
         $pdf->SetXY(89, 97); 
         $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
-
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
         $pdf->Output($cheminNouveauFichier, 'F');
-
         
         return response()->download($cheminNouveauFichier, $nomFichier, [
             'Content-Type' => 'application/pdf',
         ]);
     }
 }
-
-

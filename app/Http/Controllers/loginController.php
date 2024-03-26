@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\administrateur;
 use App\Models\Personnel;
 use App\Models\professeur;
@@ -10,7 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Auth;
 use function Laravel\Prompts\password;
-
 class loginController extends Controller
 {
     public function show()
@@ -49,7 +46,6 @@ class loginController extends Controller
             ])->onlyInput('email');
         }
     }
-
     public function logout(){
         
         session()->flush();

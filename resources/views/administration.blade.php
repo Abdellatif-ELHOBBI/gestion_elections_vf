@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <title>Administration</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="icon" href="https://estbm.ac.ma/etudiant/src/img/logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-
     <link rel="stylesheet" href="{{ asset('css/administrationStyle.css') }}">
 </head>
-
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
@@ -22,7 +18,6 @@
                 aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item dropdown">
@@ -33,14 +28,11 @@
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="{{ route('ajoutDePersonnel') }}">Ajout des Personnels</a>
                             </li>
-
-
                             <div class="notification">
                                 <li><a class="dropdown-item" href="{{ route('listeEnAttente') }}">Liste des demandes en
                                         attente</a>
                                     <span class="badge">{{ $nombreDemandesEnAttente }}</span>
                             </div>
-
                         </ul>
                     </li>
                 </ul>
@@ -262,14 +254,12 @@
                                                                     </div>
                                                                     <input type="hidden" id="deleteUserId"
                                                                         name="deleteUserId">
-
                                                                 </form>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <button
                                                     onclick="showDeletePopup('{{ $data->id }}')" class="btn btn-danger">Supprimer</button>
-
                                                 <div class="popup" id="popup">
                                                     <div class="popup-content">
                                                         <div class="icon-container">
@@ -290,7 +280,6 @@
                                                                 onclick="cancelDelete()">Cancel</button>
                                                             <button class="btn btn-primary" type="button"
                                                                 onclick="deleteUser()">Supprimer</button>
-
                                                         </div>
                                                     </div>
                                                 </div>
@@ -311,10 +300,7 @@
         </div>
     </div>
     
-
     <!-- Edit Modal -->
-
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -335,7 +321,6 @@
                 var departement = row.find('td:eq(9)').text().trim();
                 var diplome = row.find('td:eq(10)').text().trim();
                 var specialite = row.find('td:eq(11)').text().trim();
-
                 // Set the values of the form fields
                 $('#user_id').val(userId);
                 $('#nom').val(nom);
@@ -350,29 +335,22 @@
                 $('#departement').val(departement);
                 $('#diplome').val(diplome);
                 $('#specialite').val(specialite);
-
                 // Update the form action URL dynamically
                 var actionUrl = "{{ url('/update') }}/" + userId;
                 $('#editForm').attr('action', actionUrl);
-
                 // Show the corresponding modal
                 $('#editModal').modal('show');
             });
         });
     </script>
-
     <script>
         function showDeletePopup(userId) {
             document.getElementById('popup').style.display = 'block';
             document.getElementById('deleteUserId').value = userId; // Set the user ID in a hidden input field
         }
-
-
         function cancelDelete() {
             document.getElementById('popup').style.display = 'none';
         }
-
-
         function deleteUser() {
             var userId = document.getElementById('deleteUserId').value;
             window.location.href = '{{ url('delete') }}/' + userId; // Use url() to generate the correct URL
@@ -393,7 +371,6 @@
                     table.append(rows[i]);
                 }
             });
-
             // Fonction de comparaison générique pour le tri par colonne
             function comparer(column) {
                 return function(a, b) {
@@ -408,7 +385,6 @@
                     return 0;
                 };
             }
-
             // Fonction de filtrage par département et par diplôme
             $('.filter-select').on('change', function() {
                 var filterType = $(this).data('filter-type');
@@ -425,8 +401,5 @@
             });
         });
     </script>
-
-
 </body>
-
 </html>

@@ -1,10 +1,7 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Candidat;
 use Illuminate\Http\Request;
-
 class listeEnAttenteController extends Controller
 {
     public function show()
@@ -13,7 +10,6 @@ class listeEnAttenteController extends Controller
         // dd($datas);
         return view('listeEnAttente', ['datas' => $datas]);
     }
-
     public function updateEtat($id, Request $request)
 {
     $candidat = Candidat::findOrFail($id);
@@ -29,6 +25,5 @@ class listeEnAttenteController extends Controller
     
     
 }
-
     
 }

@@ -3,15 +3,12 @@ namespace App\Http\Controllers;
 use App\Models\Personnel;
 use App\Models\Candidat;
 use Illuminate\Http\Request;
-
 class administrationController extends Controller
 {
-
     public function nombreDemandesEnAttente() {
         $nombreDemandes = Candidat::where('etat', 'En attente')->count();
         return $nombreDemandes;
     }
-
     public function showAll(){
     $datas = Personnel::paginate(10);
     $nombreDemandesEnAttente = $this->nombreDemandesEnAttente(); 
@@ -34,12 +31,10 @@ class administrationController extends Controller
         $user = Personnel::find($id);
         return view('test', compact('user'));
     }
-
     public function update(Request $request, $id)
     {
         
         $user = Personnel::findOrFail($id);
-
         
         $user->nom = $request->input('nom');
         $user->prenom = $request->input('prenom');
@@ -53,14 +48,11 @@ class administrationController extends Controller
         $user->id_dep = $request->input('departement');
         $user->id_diplome = $request->input('diplome');
         $user->id_specialite = $request->input('specialite');
-
         
         $user->save();
-
         
         return redirect()->back()->with('success', 'User updated successfully');
     }
-
     
     
     
@@ -68,7 +60,6 @@ class administrationController extends Controller
         
     
     
-
     
     
     

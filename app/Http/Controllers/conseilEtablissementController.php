@@ -1,10 +1,7 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Candidat;
 use Illuminate\Http\Request;
-
 class conseilEtablissementController extends Controller
 {
     public function showConseil()

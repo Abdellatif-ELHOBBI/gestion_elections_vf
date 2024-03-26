@@ -1,16 +1,9 @@
 <?php
-
-
-
 namespace App\Http\Controllers;
-
 use App\Models\Candidat;
 use App\Models\Personnel;
-
 use Illuminate\Http\Request;
 use setasign\Fpdi\Tcpdf\Fpdi;
-
-
 class PdfConseilEtablissementController extends Controller
 {
     public function ajouterInformations(Request $request)
@@ -35,7 +28,6 @@ class PdfConseilEtablissementController extends Controller
         
         // Récupérer les informations de l'utilisateur depuis la base de données
         $data = Personnel::where('ppr', $ppr)->first();
-
         // Déterminer le chemin du fichier PDF en fonction du grade de l'utilisateur
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";
@@ -55,26 +47,20 @@ class PdfConseilEtablissementController extends Controller
                     break;
             }
         }
-
         // Créer un nouveau fichier PDF en ajoutant les informations de l'utilisateur
         $pdf = new Fpdi();
         $pdf->setSourceFile($cheminFichier);
         $tplIdx = $pdf->importPage(1);
         $pdf->addPage();
         $pdf->useTemplate($tplIdx);
-
         $pdf->SetFont('freeserif', '', 12);
         $pdf->SetXY(89, 97); 
         $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
-
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
         $pdf->Output($cheminNouveauFichier, 'F');
-
         // Télécharger le nouveau fichier PDF
         return response()->download($cheminNouveauFichier, $nomFichier, [
             'Content-Type' => 'application/pdf',
         ]);
     }
 }
-
-

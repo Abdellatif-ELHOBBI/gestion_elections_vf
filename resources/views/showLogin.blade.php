@@ -1,6 +1,5 @@
 <!doctype html>
 <html>
-
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -13,7 +12,6 @@
     </style>
     <link rel="stylesheet" href="{{ asset('css/loginStyle.css') }}">
 </head>
-
 <body class="bg-gray-800">
     <div class="container-fluid px-1 px-md-5 px-lg-1 px-xl-5 py-5 mx-auto">
         <div class="card card0 border-0">
@@ -41,13 +39,11 @@
                         <form method="POST" action="{{ route('login') }}">
                             @csrf
                             <div class="row px-3">
-
                                 <label for="cin" class="mb-1">
                                     <h6 class="mb-0 text-sm">Email</h6>
                                 </label>
                                 <input class="mb-4" required type="email" name="email" value="{{ old('email') }}"
                                     placeholder="Enter Email">
-
                             </div>
                             <div class="row px-3">
                                 <label for="n_som" class="mb-1">
@@ -64,7 +60,6 @@
                             <div class="row mb-3 px-3">
                                 <button type="submit" class="btn btn-blue text-center">Connecter</button>
                             </div>
-
                         </form>
                     </div>
                 </div>
@@ -83,5 +78,4 @@
         </div>
     </div>
 </body>
-
 </html>

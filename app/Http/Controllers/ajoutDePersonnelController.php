@@ -1,20 +1,14 @@
 <?php
-
 namespace App\Http\Controllers;
 use App\Models\Personnel;
 use App\Models\Candidat;
-
 use Illuminate\Http\Request;
-
 class ajoutDePersonnelController extends Controller
 {
-
     public function nombreDemandesEnAttente() {
         $nombreDemandes = Candidat::where('etat', 'En attente')->count();
         return $nombreDemandes;
     }
-
-
     public function show()
     {
         $nombreDemandesEnAttente = $this->nombreDemandesEnAttente(); 

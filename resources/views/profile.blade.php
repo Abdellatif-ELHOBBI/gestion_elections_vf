@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +9,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/profileStyle.css') }}">
 </head>
-
 <body>
     @if (session('pers'))
         {{ session('pers')->attribut }}
@@ -24,7 +22,6 @@
                 aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item dropdown">
@@ -54,7 +51,6 @@
         </div>
     </nav>
     <!-- End Navbar -->
-
     <!-- Content -->
     <div class="container bootstrap snippets bootdey">
         <div class="col-md-8">
@@ -75,7 +71,6 @@ if ($pers->sexe == 'M') {
                             <?php
 }
 ?>
-
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -95,18 +90,14 @@ if ($pers->sexe == 'M') {
             </div>
         </div>
     </div>
-
     <!-- End Content -->
-
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>
 {{-- <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -117,7 +108,6 @@ if ($pers->sexe == 'M') {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-
     <link rel="stylesheet" href="{{ asset('css/profileStyle.css') }}">
 </head>
 <body>
@@ -127,7 +117,6 @@ if ($pers->sexe == 'M') {
         $dateActuelle = Date::now();
         $dateFormatee = $dateActuelle->format('Y-m-d H:i:s');
     @endphp
-
     <header class="px-4 py-2 shadow-sm border bg-gray-50">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center">
@@ -173,10 +162,8 @@ if ($pers->sexe == 'M') {
                         <button type="submit" class="btn btn-primary">Envoyer</button>
                     </form>
                 </div>
-
                 <div class="col mt-4">
                     <div id="displayData">
-
                         <p>Le professeur <span id="displayPrenom">{{ $pers->prenom }} </span> <span
                                 id="displayNom">{{ $pers->nom }}</span>
                             a soumis une candidature pour la catégorie <span
@@ -258,17 +245,14 @@ if ($pers->sexe == 'M') {
         function updateData(fieldId, displayId) {
             const field = document.getElementById(fieldId);
             const display = document.getElementById(displayId);
-
             field.addEventListener('input', function() {
                 display.textContent = field.value;
             });
         }
-
         updateData('nom', 'displayNom');
         updateData('prenom', 'displayPrenom');
         updateData('email', 'displayEmail');
         updateData('grade', 'displayGrade');
     </script>
 </body>
-
 </html> --}}
