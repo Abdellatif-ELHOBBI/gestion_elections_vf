@@ -10,7 +10,7 @@ class conseilEtablissementController extends Controller
     public function showConseil()
     {
         $pers = session('pers');
-        $datas = Candidat::where('id_personnel', $pers->id)->first();
+        $datas = Candidat::where('id_personnel', $pers->id) ->where('id_instance', 1)->first();
         return view('conseilEtablissement', ['datas' => $datas, 'pers' => $pers]);
     }
 }

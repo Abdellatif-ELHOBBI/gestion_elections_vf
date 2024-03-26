@@ -57,27 +57,31 @@
         $dateActuelle = Date::now();
         $dateFormatee = $dateActuelle->format('Y-m-d H:i:s');
     @endphp
-   {{-- @if ($datas->etat == 'validé')
-   <div class="wrap">
-    <div class="modal js-modal">
-      <div class="modal-image">
-        <svg viewBox="0 0 32 32" style="fill:#48DB71"><path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path></svg>
-      </div>
-      <h1></h1>
-      <p>votre demande a validé</p>
+  
+@if ($datas) 
+@if ($datas->etat == '')
+    @exit
+@elseif ($datas->etat == 'validé')
+    <div class="wrap">
+        <div class="modal js-modal">
+            <div class="modal-image">
+                <svg viewBox="0 0 32 32" style="fill:#48DB71"><path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path></svg>
+            </div>
+            <h1></h1>
+            <p>votre demande a validé</p>
+        </div>
     </div>
-  </div>
-   <script>
-       // Afficher le message et désactiver le bouton de téléchargement
-       document.getElementById('validMessage').style.display = 'block';
-       document.getElementById('downloadBtn').disabled = true;
-   </script>
-   <style>
-    .content {
+    <script>
+        document.getElementById('validMessage').style.display = 'block';
+        document.getElementById('downloadBtn').disabled = true;
+    </script>
+    <style>
+        .content {
     
-}
-   </style>
-   @endif --}}
+        }
+    </style>
+@endif
+@endif
    @if (
         ($pers->status == 'prof' && $pers->grade->libelle == 'PA' && $dureedansest->diffInYears(now()) >= 2) ||
             ($pers->status == 'prof' && $pers->grade->libelle == 'PH' && $dureedansest->diffInYears(now()) >= 1) ||
