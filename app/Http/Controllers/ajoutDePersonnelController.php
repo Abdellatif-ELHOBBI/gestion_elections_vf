@@ -57,6 +57,6 @@ class ajoutDePersonnelController extends Controller
             'echlon' =>  $echlon,
             'etat' => $etat,
         ]);
-        return redirect()->route('crud');
+        return redirect()->route('store');
     }
 }

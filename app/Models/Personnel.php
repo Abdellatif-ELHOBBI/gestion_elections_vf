@@ -29,4 +29,22 @@ class Personnel extends Model
         return $this->belongsTo(Grade::class, 'id_grade');
     }
     use HasFactory;
+    protected $fillable = [
+        'nom',
+            'prenom',
+            'ppr' ,
+            'status' ,
+            'sexe',
+            'datenaisf',
+            'email' ,
+            'date_rec_estbm',
+            'id_grade',
+            'date_rec_minis' ,
+            'id_dep' ,
+            'id_diplome' ,
+            'id_specialite',
+            'echelle' ,
+            'echlon' ,
+            'etat',
+    ];
 }

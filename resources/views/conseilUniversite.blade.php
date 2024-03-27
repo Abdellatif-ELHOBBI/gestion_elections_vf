@@ -108,6 +108,11 @@
             <?php
             exit();
             ?>
+            @elseif($datas->etat == 'En attente')
+            <div class="alert alert-info" role="alert">
+                Votre demande  est en attente .
+            </div>
+            
         @endif
     @endif
     @if (
