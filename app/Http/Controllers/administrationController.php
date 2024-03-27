@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 class administrationController extends Controller
 {
     public function nombreDemandesEnAttente() {
-        $nombreDemandes = Candidat::where('etat', 'En attente')->count();
+        $nombreDemandes = Candidat::where('etat', 'En_attente')->count();
         return $nombreDemandes;
     }
     public function showAll(){

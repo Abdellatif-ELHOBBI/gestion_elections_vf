@@ -60,6 +60,7 @@
             </div>
         </div>
     </nav>
+    <h1>اللجنة العلمية</h1>
     @php
         $dureedansest = \Carbon\Carbon::parse($pers->date_rec_estbm);
         use Illuminate\Support\Facades\Date;
@@ -107,7 +108,7 @@
          <?php
          exit();
          ?>
-         @elseif($datas->etat == 'En attente')
+         @elseif($datas->etat == 'En_attente')
          <div class="alert alert-info" role="alert">
              Votre demande est en attente .
          </div>
