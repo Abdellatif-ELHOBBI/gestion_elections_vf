@@ -58,7 +58,7 @@
                             <label for="etat" class="form-label">Filtrer par état :</label>
                             <select class="form-control filter-select" id="etat">
                                 <option value="all">Tous</option>
-                                <option value="En attente">En attente</option>
+                                <option value="En_attente">En attente</option>
                                 <option value="validé">Validé</option>
                                 <option value="refusé">Refusé</option>
                             </select>
@@ -159,7 +159,7 @@
     </div>
     <script>
         document.getElementById('etat').addEventListener('change', function() {
-            var selectedValue = this.value;
+            var selectedValue = this.value.toLowerCase();
             var rows = document.querySelectorAll('#table-personnels tbody tr');
             rows.forEach(function(row) {
                 if (selectedValue === 'all' || row.classList.contains(selectedValue)) {
