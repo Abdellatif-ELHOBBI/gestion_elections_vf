@@ -45,7 +45,6 @@ Route::middleware(['checkRole:admin'])->group(function () {
     Route::get('/profile', [profileController::class , 'index'])->name('profile');
     Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
     Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
-    Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::post('/PdfConseilEtablissementController', [PdfConseilEtablissementController::class, 'ajouterInformations'])->name('PdfConseilEtablissementController');
     Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
@@ -56,7 +55,6 @@ Route::middleware(['checkRole:prof'])->group(function () {
     Route::get('/profile', [profileController::class , 'index'])->name('profile');
     Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
     Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
-    Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::get('/chefDepartement', [chefDepartementController::class , 'showDepartement'])->name('chefDepartement');
     Route::post('/PdfchefDepartementController', [PdfchefDepartementController::class, 'ajouterInformations'])->name('PdfchefDepartementController');
