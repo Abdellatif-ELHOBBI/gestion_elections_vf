@@ -161,7 +161,7 @@
                                                 placeholder="Subject" value="{{ $pers->grade->libelle }}">
                                             <input type="hidden" name="id_pers" value="{{ $pers->id }}">
                                             <input type="hidden" name="id_ins" value="1">
-                                            <input type="hidden" name="etat" value="En attente">
+                                            <input type="hidden" name="etat" value="En_attente">
                                         </div>
                                     </div>
                                     <div class="row">

@@ -13,7 +13,9 @@ use App\Http\Controllers\listeEnAttenteController;
 use App\Http\Controllers\PdfConseilEtablissementController;
 use App\Http\Controllers\PdfConseilUniversiteController;
 use App\Http\Controllers\commissionScientifiqueController;
+use App\Http\Controllers\chefDepartementController;
 use App\Http\Controllers\PdfCommissionScientifiqueController;
+use App\Http\Controllers\PdfchefDepartementController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,7 +45,6 @@ Route::middleware(['checkRole:admin'])->group(function () {
     Route::get('/profile', [profileController::class , 'index'])->name('profile');
     Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
     Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
-    Route::get('/chefDepartement', [chefDepartementController::class , 'showDepartement'])->name('chefDepartement');
     Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::post('/PdfConseilEtablissementController', [PdfConseilEtablissementController::class, 'ajouterInformations'])->name('PdfConseilEtablissementController');
@@ -58,6 +59,7 @@ Route::middleware(['checkRole:prof'])->group(function () {
     Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::get('/chefDepartement', [chefDepartementController::class , 'showDepartement'])->name('chefDepartement');
+    Route::post('/PdfchefDepartementController', [PdfchefDepartementController::class, 'ajouterInformations'])->name('PdfchefDepartementController');
     Route::post('/PdfConseilEtablissementController', [PdfConseilEtablissementController::class, 'ajouterInformations'])->name('PdfConseilEtablissementController');
     Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
     Route::get('/commissionScientifique', [commissionScientifiqueController::class , 'showCommission'])->name('commissionScientifique');
