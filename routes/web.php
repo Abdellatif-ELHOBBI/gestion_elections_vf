@@ -16,6 +16,7 @@ use App\Http\Controllers\commissionScientifiqueController;
 use App\Http\Controllers\chefDepartementController;
 use App\Http\Controllers\PdfCommissionScientifiqueController;
 use App\Http\Controllers\PdfchefDepartementController;
+use App\Http\Controllers\listeDesDemandesController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -62,6 +63,7 @@ Route::middleware(['checkRole:prof'])->group(function () {
     Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
     Route::get('/commissionScientifique', [commissionScientifiqueController::class , 'showCommission'])->name('commissionScientifique');
     Route::post('/PdfCommissionScientifiqueController', [PdfCommissionScientifiqueController::class, 'ajouterInformations'])->name('PdfCommissionScientifiqueController');
+    Route::get('/listeDesDemandes', [listeDesDemandesController::class , 'showlisteDesDemandes'])->name('listeDesDemandes');
 });
 
 // Route::middleware(['checkRole:prof'])->group(function () {
