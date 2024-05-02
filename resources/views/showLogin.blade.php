@@ -26,6 +26,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="col-lg-6">
                     <div class="card2 card border-0 px-4 py-5">
                         <div class="row mb-4 px-3">
@@ -36,7 +37,7 @@
                             {{-- <small class="or text-center">Or</small> --}}
                             <div class="line"></div>
                         </div>
-                        <form method="POST" action="{{ route('login') }}">
+                        <form method="POST" action="{{ route('login') }}">  
                             @csrf
                             <div class="row px-3">
                                 <label for="cin" class="mb-1">
@@ -49,7 +50,7 @@
                                 <label for="n_som" class="mb-1">
                                     <h6 class="mb-0 text-sm">Numéro de somme</h6>
                                 </label>
-                                <input required type="text" name="n_som" placeholder="Enter PPR">
+                                <input required type="text" name="n_som" placeholder="Enter PPR"> 
                             </div>
                             <div class="row px-3 mb-4">
                                 @error('email')

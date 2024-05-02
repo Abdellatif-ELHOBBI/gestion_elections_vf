@@ -1,6 +1,6 @@
-
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -22,6 +22,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+
 <body>
     @if (session('pers'))
         {{ session('pers')->attribut }}
@@ -61,23 +62,47 @@
             </div>
         </div>
     </nav>
-
-    <table class="data-table">
-        <thead>
-          <tr>
-            <th>Instance</th>
-            <th>Etat</th>
-            
-          </tr>
-        </thead>
-        <tbody>
-            @if ($datas)
-            @foreach ($datas as $data)
-            <td >{{ $data->instance->libelle_arb}}</td>
-            <td >{{ $data->etat }}</td>
-            @endforeach
-        @endif
-        </tbody>
-      </table>
+    <div class="container">
+        <div class="col">
+            <div class="row flex-lg-nowrap">
+                <div class="col mb-3">
+                    <div class="e-panel card">
+                        <div class="card-body">
+                            <div class="card-title">
+                                <h2 class="mb-4">Liste des demandes</h2>
+                            </div>
+                            <div class="e-table">
+                                <div class="table-responsive mt-4">
+                                    <table id="table-personnels" class="table table-striped table-bordered">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-nowrap align-middle">Instance</th>
+                                                <th class="text-nowrap align-middle">Etat</th>
+                                                <th class="text-nowrap align-middle">Annulation</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            
+                                                @foreach ($datas as $data)
+                                                <tr>
+                                                    <td class="align-middle">{{ $data->instance->libelle_arb }}</td>
+                                                    <td class="align-middle">{{ $data->etat }}</td>
+                                                    <td>
+                                                    <button type="button" class="btn btn-primary editBtn">Annuler</button>
+                                                    </td>
+                                                </tr>
+                                                @endforeach
+                                          
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
-</html>      
+
+</html>

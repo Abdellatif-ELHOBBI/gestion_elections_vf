@@ -14,29 +14,29 @@ class loginController extends Controller
     {
         return view('showLogin');
     }
-    public function login(Request $request)
+    public function login(Request $request)   
     {
         // dd($request->all());
         
         
         
-        $user_email = $request->email;
+        $user_email = $request->email;    
         $user_n_som = $request->n_som;
         $user = Personnel::where('ppr', $user_n_som)->where('email', $user_email)->first();
         $pers = Personnel::where('ppr', $user_n_som)->first();
         if ($user) {
-            $emaildb = $user->email;
+            $emaildb = $user->email;  
             $pprdb = $user->ppr;
-            if ($user_email == $emaildb && $user_n_som == $pprdb) {
+            if ($user_email == $emaildb && $user_n_som == $pprdb) { 
                 $request->session()->put('pers', $pers);
                 $request->session()->regenerate();
-                if($pers->status == "sg"){
+                if($pers->status == "sg"){ 
                     return redirect()->route('administration');
                 }
                 elseif($pers->status == "admin") {
                     return redirect()->route('profile');
                 }
-                else{
+                else{ 
                     return redirect()->route('profile');
                 }     
             }
@@ -53,3 +53,4 @@ class loginController extends Controller
         return to_route('login');
     }
 }
+

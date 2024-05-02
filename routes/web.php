@@ -85,5 +85,5 @@ Route::middleware(['checkRole:sg,prof,admin'])->group(function () {
 });
 
     Route::get('/login', [loginController::class , 'show'])->name('showLogin');
-    Route::post('/login', [loginController::class , 'login'])->name('login');
+    Route::post('/login', [loginController::class , 'login'])->name('login');   
 
