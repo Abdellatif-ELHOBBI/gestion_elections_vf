@@ -60,7 +60,7 @@
             </div>
         </div>
     </nav>
-    <h1>مجلس المؤسسة</h1>
+    <h1>Conseil Etablissement</h1>
     @php
         $dureedansest = \Carbon\Carbon::parse($pers->date_rec_estbm);
         use Illuminate\Support\Facades\Date;

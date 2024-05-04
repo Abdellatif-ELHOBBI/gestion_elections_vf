@@ -61,7 +61,7 @@
             </div>
         </div>
     </nav>
-    <h1>رؤساء الشعب</h1>
+    <h1>chefs Departements</h1>
     @php
         $dureedansest = \Carbon\Carbon::parse($pers->date_rec_estbm);
         use Illuminate\Support\Facades\Date;
