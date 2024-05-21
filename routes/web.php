@@ -42,41 +42,17 @@ Route::middleware(['checkRole:sg'])->group(function () {
 
 });
 
-// Route::middleware(['checkRole:admin'])->group(function () {
     Route::get('/profile', [profileController::class , 'index'])->name('profile');
     Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
     Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
-<<<<<<< HEAD
-    // Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
-=======
->>>>>>> 62696615d1a6f0675d41abaa8e0e437c1d35043f
     Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::post('/PdfConseilEtablissementController', [PdfConseilEtablissementController::class, 'ajouterInformations'])->name('PdfConseilEtablissementController');
     Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
     Route::get('/commissionScientifique', [commissionScientifiqueController::class , 'showCommission'])->name('commissionScientifique');
     Route::post('/PdfCommissionScientifiqueController', [PdfCommissionScientifiqueController::class, 'ajouterInformations'])->name('PdfCommissionScientifiqueController');
-// });
-// Route::middleware(['checkRole:prof'])->group(function () {
-    Route::get('/profile', [profileController::class , 'index'])->name('profile');
-    Route::get('/conseilEtablissement', [conseilEtablissementController::class , 'showConseil'])->name('conseilEtablissement');
-    Route::get('/conseilUniversite', [conseilUniversiteController::class , 'showConseilU'])->name('conseilUniversite');
-<<<<<<< HEAD
-    // Route::get('/etatDemande', [etatDemandeController::class , 'show'])->name('etatDemande');
-=======
->>>>>>> 62696615d1a6f0675d41abaa8e0e437c1d35043f
-    Route::post('/pdf', [PDFController::class, 'ajouterInformations'])->name('pdf');
     Route::get('/chefDepartement', [chefDepartementController::class , 'showDepartement'])->name('chefDepartement');
     Route::post('/PdfchefDepartementController', [PdfchefDepartementController::class, 'ajouterInformations'])->name('PdfchefDepartementController');
-    Route::post('/PdfConseilEtablissementController', [PdfConseilEtablissementController::class, 'ajouterInformations'])->name('PdfConseilEtablissementController');
-    Route::post('/PdfConseilUniversitetController', [PdfConseilUniversiteController::class, 'ajouterInformations'])->name('PdfConseilUniversiteController');
-    Route::get('/commissionScientifique', [commissionScientifiqueController::class , 'showCommission'])->name('commissionScientifique');
-    Route::post('/PdfCommissionScientifiqueController', [PdfCommissionScientifiqueController::class, 'ajouterInformations'])->name('PdfCommissionScientifiqueController');
-<<<<<<< HEAD
-// });
-=======
     Route::get('/listeDesDemandes', [listeDesDemandesController::class , 'showlisteDesDemandes'])->name('listeDesDemandes');
-});
->>>>>>> 62696615d1a6f0675d41abaa8e0e437c1d35043f
 
 // Route::middleware(['checkRole:prof'])->group(function () {
 //     Route::get('/profile', [profileController::class , 'index'])->name('profile');
@@ -90,12 +66,11 @@ Route::middleware(['checkRole:sg'])->group(function () {
 //     Route::post('/PdfCommissionScientifiqueController', [PdfCommissionScientifiqueController::class, 'ajouterInformations'])->name('PdfCommissionScientifiqueController');
 //  });
 
-Route::middleware(['checkRole:sg,prof,admin'])->group(function () {
+// Route::middleware(['checkRole:sg,prof,admin'])->group(function () {
     Route::get('/', function () {return view('welcome');} )->name('welcome');
     Route::get('/test', [testController::class , 'index'])->name('test');
     Route::get('/logout', [loginController::class, 'logout'])->name('logout');
-});
-
+// });
     Route::get('/login', [loginController::class , 'show'])->name('showLogin');
     Route::post('/login', [loginController::class , 'login'])->name('login');   
 

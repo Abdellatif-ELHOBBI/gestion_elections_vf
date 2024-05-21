@@ -57,13 +57,19 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Nom</label>
-                        <input class="form-control" type="text" name="nom">
+                        <input class="form-control" type="text" name="nom" required>
+                        @error('nom')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Prénom</label>
                         <input class="form-control" type="text" name="prenom">
+                        @error('prenom')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
             </div>
@@ -72,12 +78,18 @@
                     <div class="form-group">
                         <label>ppr</label>
                         <input class="form-control" type="text" name="ppr">
+                        @error('ppr')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Statut</label>
                         <input class="form-control" type="text" name="status">
+                        @error('status')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
             </div>
@@ -90,6 +102,9 @@
                             <option value="2">PH</option>
                             <option value="3">PES</option>
                         </select>
+                        @error('grade')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                     <div class="form-group">
                         <label for="id-grade">Diplôme</label>
@@ -98,6 +113,9 @@
                             <option value="2">DTS</option>
                             <option value="3">Master</option>
                         </select>
+                        @error('diplome')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -108,6 +126,9 @@
                             <option value="2">PH</option>
                             <option value="3">PES</option>
                         </select>
+                        @error('specialite')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                     <div class="form-group">
                         <label for="id-grade">Département</label>
@@ -115,6 +136,9 @@
                             <option value="1">Info</option>
                             <option value="2">Mécatronique</option>
                         </select>
+                        @error('dep')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
             </div>
@@ -123,6 +147,9 @@
                     <div class="form-group">
                         <label>Email</label>
                         <input class="form-control" type="text" name="email">
+                        @error('email')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -143,6 +170,9 @@
                     <div class="form-group">
                         <label>Date de recrutement ESTBM</label>
                         <input class="form-control" type="date" name="date_rec_estbm">
+                        @error('date_rec_estbm')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
             </div>
@@ -151,6 +181,9 @@
                     <div class="form-group">
                         <label>Date de recrutement ministère</label>
                         <input class="form-control" type="date" name="date_rec_minis">
+                        @error('date_rec_minis')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -168,12 +201,18 @@
                             <option value="M">Homme</option>
                             <option value="F">Femme</option>
                         </select>
-                    </div>
+                        
+                    </div>@error('sexe')
+                <div>{{ $message }}</div>
+            @enderror
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
                         <label>Date de Naissance</label>
                         <input class="form-control" type="date" name="datenaisf">
+                        @error('datenaisf')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
             </div>
