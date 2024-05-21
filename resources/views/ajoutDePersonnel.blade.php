@@ -107,7 +107,7 @@
             @enderror
                     </div>
                     <div class="form-group">
-                        <label for="id-grade">Diplôme</label>
+                        <label for="id-diplome">Diplôme</label>
                         <select name="diplome" class="form-control">
                             <option value="1">Doctorat</option>
                             <option value="2">DTS</option>
@@ -131,7 +131,7 @@
             @enderror
                     </div>
                     <div class="form-group">
-                        <label for="id-grade">Département</label>
+                        <label for="id-dep">Département</label>
                         <select name="dep" class="form-control">
                             <option value="1">Info</option>
                             <option value="2">Mécatronique</option>

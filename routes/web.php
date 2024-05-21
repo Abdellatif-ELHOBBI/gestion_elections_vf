@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::middleware(['checkRole:sg'])->group(function () {
     Route::get('/administration', [administrationController::class , 'showAll'])->name('administration');
-    Route::post('/administration', [administrationController::class , 'store'])->name('store');
+    // Route::post('/administration', [administrationController::class , 'store'])->name('store');
     Route::get('/delete/{id}',  [administrationController::class , 'deleteData'])->name('delete.data');
     Route::get('/ajout', [ajoutDePersonnelController::class , 'show'])->name('ajoutDePersonnel');
     Route::post('/ajout', [ajoutDePersonnelController::class , 'store'])->name('store');
