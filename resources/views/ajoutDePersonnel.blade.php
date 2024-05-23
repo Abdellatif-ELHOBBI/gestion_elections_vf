@@ -54,7 +54,7 @@
         <form class="form" method="POST" action="{{ route('store') }}" novalidate>
             @csrf
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Nom</label>
                         <input class="form-control" type="text" name="nom" required>
@@ -63,7 +63,7 @@
             @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Prénom</label>
                         <input class="form-control" type="text" name="prenom">
@@ -72,9 +72,7 @@
             @enderror
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>ppr</label>
                         <input class="form-control" type="text" name="ppr">
@@ -83,7 +81,9 @@
             @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
+            </div>
+            <div class="row">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Statut</label>
                         <input class="form-control" type="text" name="status">
@@ -92,9 +92,7 @@
             @enderror
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="id-grade">Grade</label>
                         <select name="grade" class="form-control">
@@ -106,6 +104,8 @@
                 <div>{{ $message }}</div>
             @enderror
                     </div>
+                </div>
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="id-diplome">Diplôme</label>
                         <select name="diplome" class="form-control">
@@ -118,7 +118,9 @@
             @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
+            </div>
+            <div class="row">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="id-specialite">Spécialité</label>
                         <select name="specialite" class="form-control">
@@ -130,6 +132,8 @@
                 <div>{{ $message }}</div>
             @enderror
                     </div>
+                </div>
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="id-dep">Département</label>
                         <select name="dep" class="form-control">
@@ -141,9 +145,7 @@
             @enderror
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Email</label>
                         <input class="form-control" type="text" name="email">
@@ -152,21 +154,24 @@
             @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
+            </div>
+            <div class="row">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Échelle</label>
                         <input class="form-control" type="text" name="echelle">
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
-                        <label>Échelon</label>
-                        <input class="form-control" type="text" name="echlon">
+                        <label>Date de recrutement ministère</label>
+                        <input class="form-control" type="date" name="date_rec_minis">
+                        @error('date_rec_minis')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Date de recrutement ESTBM</label>
                         <input class="form-control" type="date" name="date_rec_estbm">
@@ -177,24 +182,13 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label>Date de recrutement ministère</label>
-                        <input class="form-control" type="date" name="date_rec_minis">
-                        @error('date_rec_minis')
-                <div>{{ $message }}</div>
-            @enderror
-                    </div>
-                </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>État</label>
                         <input class="form-control" type="text" name="etat">
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="id-grade">Sexe</label>
                         <select name="sexe" class="form-control">
@@ -206,7 +200,7 @@
                 <div>{{ $message }}</div>
             @enderror
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label>Date de Naissance</label>
                         <input class="form-control" type="date" name="datenaisf">
@@ -217,7 +211,7 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-12 d-flex justify-content-end">
+                <div class="col-md-4 d-flex justify-content-start">
                     <button class="btn btn-primary" type="submit">Enregistrer</button>
                 </div>
             </div>
