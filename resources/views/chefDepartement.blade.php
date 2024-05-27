@@ -42,10 +42,10 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissemnet</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">Conseil université</a></li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
                             </li>
                         </ul>
                     </li>
@@ -160,7 +160,7 @@
                                                 placeholder="Subject" value="{{ $pers->grade->libelle }}">
                                             <input type="hidden" name="id_pers" value="{{ $pers->id }}">
                                             <input type="hidden" name="id_ins" value="4">
-                                            <input type="hidden" name="etat" value="En attente">
+                                            <input type="hidden" name="etat" value="En_attente">
                                         </div>
                                     </div>
                                     <div class="row">

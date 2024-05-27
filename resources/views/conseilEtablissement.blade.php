@@ -42,10 +42,10 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
-                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">Conseil université</a></li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">رؤساء الشعب</a></li>
+                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
                         </ul>
                     </li>
                 </ul>

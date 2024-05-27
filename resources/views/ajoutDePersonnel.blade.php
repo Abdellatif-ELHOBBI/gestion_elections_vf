@@ -33,8 +33,8 @@
                                         attente</a>
                                     <span class="badge">{{ $nombreDemandesEnAttente }}</span>
                             </div>
-                            {{-- <li><a class="dropdown-item" href="#">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="#">رؤساء الشعب</a></li> --}}
+                            {{-- <li><a class="dropdown-item" href="#">comission scientifique</a></li>
+                            <li><a class="dropdown-item" href="#">Chefs départements</a></li> --}}
                         </ul>
                     </li>
                 </ul>

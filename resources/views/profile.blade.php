@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/profileStyle.css') }}">
 </head>
+
 <body>
     @if (session('pers'))
         {{ session('pers')->attribut }}
@@ -30,11 +32,12 @@
                             Menu
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissemnet</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">اللجنة العلمية</a></li>
-                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">رؤساء الشعب</a></li>  
+                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">Conseil université</a></li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
+                            </li>
+                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -94,6 +97,7 @@ if ($pers->sexe == 'M') {
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
 {{-- <!DOCTYPE html>
 <html lang="en">

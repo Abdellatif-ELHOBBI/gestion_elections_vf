@@ -44,10 +44,10 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">مجلس المؤسسة</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissemnet</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">مجلس الجامعة</a></li>
-                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">رؤساء الشعب</a></li>
+                            <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">Conseil université</a></li>
+                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -78,7 +78,6 @@
                                             <tr>
                                                 <th class="text-nowrap align-middle">Instance</th>
                                                 <th class="text-nowrap align-middle">Etat</th>
-                                                <th class="text-nowrap align-middle">Annulation</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -87,9 +86,7 @@
                                                 <tr>
                                                     <td class="align-middle">{{ $data->instance->libelle_arb }}</td>
                                                     <td class="align-middle">{{ $data->etat }}</td>
-                                                    <td>
-                                                    <button type="button" class="btn btn-primary editBtn">Annuler</button>
-                                                    </td>
+                                                    
                                                 </tr>
                                                 @endforeach
                                           

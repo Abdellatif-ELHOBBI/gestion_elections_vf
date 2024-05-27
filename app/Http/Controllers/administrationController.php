@@ -14,7 +14,7 @@ class administrationController extends Controller
     $nombreDemandesEnAttente = $this->nombreDemandesEnAttente(); 
     return view('administration', ['datas' => $datas, 'nombreDemandesEnAttente' => $nombreDemandesEnAttente]);
 }
-   
+
     public function deleteData($id) {
         $cand = Candidat::where('id_personnel', $id)->first();
         $pers = Personnel::find($id);
@@ -41,7 +41,7 @@ class administrationController extends Controller
         $user->ppr = $request->input('ppr');
         $user->sexe = $request->input('sexe');
         $user->datenaisf = $request->input('date_naissance');
-        $user->email = $request->input('email');
+        $user->email = $request->input('email'); 
         $user->date_rec_estbm = $request->input('date_recrutement_estbm');
         $user->id_grade = $request->input('grade');
         $user->date_rec_minis = $request->input('date_recrutement_minister');

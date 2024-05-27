@@ -107,7 +107,7 @@
                                                     <td class="align-middle">{{ $data->email }}</td>
                                                     <td class="align-middle">{{ $data->date_rec_estbm }}</td>
                                                     <td class="align-middle">{{ $data->grade->libelle }}</td>
-                                                    <td class="align-middle" >{{ $data->date_rec_minis }}</td>
+                                                    <td class="align-middle">{{ $data->date_rec_minis }}</td>
                                                     <td class="align-middle">{{ $data->dep->libelle }}</td>
                                                     <td class="align-middle">{{ $data->diplome->libelle }}</td>
                                                     <td class="align-middle">{{ $data->specialite->libelle }}</td>
@@ -127,7 +127,7 @@
                                                                 </div>
                                                                 <form id="editForm"
                                                                     action="{{ route('updateUser', ['id' => $data->id]) }}"
-                                                                    method="POST">
+                                                                    method="POST"> 
                                                                     @csrf
                                                                     {{-- @method('PUT') --}}
                                                                     <div class="modal-body">
@@ -137,7 +137,7 @@
                                                                             <label for="nom">Nom</label>
                                                                             <input type="text"
                                                                                 class="form-control"
-                                                                                id="nom" name="nom">
+                                                                                id="nom" name="nom"> 
                                                                         </div>
                                                                         <div class="form-group">
                                                                             <label
@@ -339,7 +339,7 @@
                 var actionUrl = "{{ url('/update') }}/" + userId;
                 $('#editForm').attr('action', actionUrl);
                 // Show the corresponding modal
-                $('#editModal').modal('show');
+                $('#editModal').modal('show'); 
             });
         });
     </script>
