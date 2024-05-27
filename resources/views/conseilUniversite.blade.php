@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -21,6 +22,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </head>
+
 <body>
     @if (session('pers'))
         {{ session('pers')->attribut }}
@@ -42,11 +44,14 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             {{-- <li><a class="dropdown-item" href="#">p</a></li> --}}
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissemnet</a>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil
+                                    établissemnet</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission
+                                    scientifique</a>
                             </li>
-                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
+                            <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a>
+                            </li>
                         </ul>
                     </li>
                 </ul>
@@ -72,50 +77,26 @@
         @if ($datas->etat == '')
             @exit
         @elseif ($datas->etat == 'validé')
-            <div class="wrap">
-                <div class="modal js-modal">
-                    <div class="modal-image" style=" box-shadow: 0 0 0 2px #48DB71;">
-                        <svg viewBox="0 0 32 32" style="fill:#48DB71">
-                            <path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path>
-                        </svg>
-                    </div>
-                    <h1></h1>
-                    <p>votre demande est validée</p>
-                </div>
+            <div class="alert alert-success" role="alert">
+                Votre demande précédente a été validée avec succès. Bienvenue de retour!
             </div>
             <?php
             exit();
             ?>
-            <script>
-                document.getElementById('validMessage').style.display = 'block';
-                document.getElementById('downloadBtn').disabled = true;
-            </script>
-            <style>
-                .content {}
-            </style>
         @elseif($datas->etat == 'refusé')
-            <div class="wrap">
-                <div class="modal js-modal">
-                    <div class="modal-image" style="box-shadow: 0 0 0 2px #e40404;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
-                            <path fill="#FF0000"
-                                d="M17.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.39-.39.39-1.03 0-1.42z" />
-                        </svg>
-                    </div>
-                    <h1></h1>
-                    <p>votre demande est refusée</p>
-                </div>
+            <div class="alert alert-danger" role="alert">
+                Votre demande précédente a été refusée.
             </div>
             <?php
             exit();
             ?>
-            @elseif($datas->etat == 'En_attente')
+        @elseif($datas->etat == 'En_attente')
             <div class="alert alert-info" role="alert">
-                Votre demande  est en attente .
+                Votre demande précédente est en attente. Nous traitons votre demande actuellement.
             </div>
-            
         @endif
     @endif
+
     @if (
         ($pers->status == 'prof' && $pers->grade->libelle == 'PA' && $dureedansest->diffInYears(now()) >= 2) ||
             ($pers->status == 'prof' && $pers->grade->libelle == 'PH' && $dureedansest->diffInYears(now()) >= 1) ||
@@ -129,14 +110,13 @@
                             <div class="col-md-6">
                                 <h3 class="heading mb-4">Bonjour, {{ $pers->prenom }} {{ $pers->nom }}</h3>
                                 <p>Après avoir téléchargé le fichier PDF, assurez-vous de le remettre au secrétaire
-                                    général de l'EST BM.
-                                </p>
+                                    général de l'EST BM.</p>
                                 <p><img src="https://preview.colorlib.com/theme/bootstrap/contact-form-16/images/undraw-contact.svg"
                                         alt="Image" class="img-fluid"></p>
                             </div>
                             <div class="col-md-6">
-                                <form class="mb-5" action="{{ route('PdfConseilUniversiteController') }}"
-                                    method="post">
+                                <form id="downloadForm" class="mb-5"
+                                    action="{{ route('PdfConseilEtablissementController') }}" method="post">
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-12 form-group">
@@ -167,8 +147,8 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-12">
-                                            <input type="submit" value="Télécharger"
-                                                class="btn btn-primary rounded-0 py-2 px-4">
+                                            <button type="submit" id="downloadBtn"
+                                                class="btn btn-primary rounded-0 py-2 px-4">Télécharger</button>
                                             <span class="submitting"></span>
                                         </div>
                                     </div>
@@ -179,10 +159,74 @@
                 </div>
             </div>
         </div>
+
+        <div id="successPopup" class="popup" style="display: none;">
+            <div class="popup-content">
+                <span class="close">&times;</span>
+                <p><strong>Succès!</strong> Téléchargement réussi !
+                </p>
+                <i class='far fa-check-circle' style='font-size:36px'></i>
+            </div>
+        </div>
+
+
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                var form = document.getElementById('downloadForm');
+                var successPopup = document.getElementById('successPopup');
+                var closeBtn = document.querySelector('.close');
+
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    var formData = new FormData(form);
+
+                    fetch(form.action, {
+                            method: form.method,
+                            body: formData,
+                            headers: {
+                                'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                            }
+                        })
+                        .then(response => response.blob())
+                        .then(blob => {
+                            // Créer un lien pour le téléchargement du fichier
+                            var url = window.URL.createObjectURL(blob);
+                            var a = document.createElement('a');
+                            a.href = url;
+                            a.download =
+                                "Candidature pour le Conseil d'Université.pdf"; // Changez le nom du fichier si nécessaire
+                            document.body.appendChild(a);
+                            a.click();
+                            a.remove();
+                            window.URL.revokeObjectURL(url);
+
+                            // Afficher la popup de succès
+                            successPopup.style.display = 'flex';
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+
+                closeBtn.addEventListener('click', function() {
+                    successPopup.style.display = 'none';
+                });
+
+                window.addEventListener('click', function(event) {
+                    if (event.target == successPopup) {
+                        successPopup.style.display = 'none';
+                    }
+                });
+            });
+        </script>
     @else
         <div class="alert alert-info" role="alert">
             Votre candidature ne pourra pas être soumise car vous n'avez pas les conditions requises.
         </div>
     @endif
 </body>
+
 </html>
