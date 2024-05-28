@@ -111,7 +111,7 @@
                             </div>
                             <div class="col-md-6">
                                 <form id="downloadForm" class="mb-5"
-                                    action="{{ route('PdfConseilEtablissementController') }}" method="post">
+                                    action="{{ route('PdfchefDepartementController') }}" method="post">
                                     @csrf
                                     <div class="row">
                                         <div class="col-md-12 form-group">
