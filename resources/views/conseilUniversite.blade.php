@@ -73,29 +73,56 @@
         $dateActuelle = Date::now();
         $dateFormatee = $dateActuelle->format('Y-m-d H:i:s');
     @endphp
-    @if ($datas)
-        @if ($datas->etat == '')
-            @exit
-        @elseif ($datas->etat == 'validé')
-            <div class="alert alert-success" role="alert">
-                Votre demande précédente a été validée avec succès. Bienvenue de retour!
-            </div>
-            <?php
-            exit();
-            ?>
-        @elseif($datas->etat == 'refusé')
-            <div class="alert alert-danger" role="alert">
-                Votre demande précédente a été refusée.
-            </div>
-            <?php
-            exit();
-            ?>
-        @elseif($datas->etat == 'En_attente')
-            <div class="alert alert-info" role="alert">
-                Votre demande précédente est en attente. Nous traitons votre demande actuellement.
-            </div>
-        @endif
-    @endif
+  @if ($datas)
+  @if ($datas->etat == '')
+      @exit
+  @elseif ($datas->etat == 'validé')
+      <div class="wrap">
+          <div class="modal js-modal">
+              <div class="modal-image" style=" box-shadow: 0 0 0 2px #48DB71;">
+                  <svg viewBox="0 0 32 32" style="fill:#48DB71">
+                      <path d="M1 14 L5 10 L13 18 L27 4 L31 8 L13 26 z"></path>
+                  </svg>
+              </div>
+              <h1></h1>
+              <p>votre demande est validée</p>
+          </div>
+      </div>
+      <?php
+      exit();
+      ?>
+      <script>
+          document.getElementById('validMessage').style.display = 'block';
+          document.getElementById('downloadBtn').disabled = true;
+      </script>
+      <style>
+          .content {}
+      </style>
+  @elseif($datas->etat == 'refusé')
+      <div class="wrap">
+          <div class="modal js-modal">
+              <div class="modal-image" style="box-shadow: 0 0 0 2px #e40404;">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                      <path fill="#FF0000"
+                          d="M17.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.39-.39.39-1.03 0-1.42z" />
+                  </svg>
+              </div>
+              <h1></h1>
+              <p>votre demande est refusée</p>
+          </div>
+      </div>
+      <?php
+      exit();
+      ?>
+      @elseif($datas->etat == 'En_attente')
+      <div class="alert alert-info" role="alert">
+          Votre demande est en attente .
+      </div>
+      <?php
+      exit();
+      ?>
+  @endif
+@endif
 
     @if (
         ($pers->status == 'prof' && $pers->grade->libelle == 'PA' && $dureedansest->diffInYears(now()) >= 2) ||
