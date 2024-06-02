@@ -38,6 +38,7 @@
                             <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
                             </li>
                             <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
+                            <li><a class="dropdown-item" href="{{ route('listeDesDemandes') }}">Liste des demandes</a></li>
                         </ul>
                     </li>
                 </ul>

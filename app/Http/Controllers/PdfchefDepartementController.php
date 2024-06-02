@@ -9,6 +9,7 @@ class PdfchefDepartementController extends Controller
     public function ajouterInformations(Request $request)
     {
         // Récupérer les données de l'utilisateur
+        $nomComplet_arb = $request->nomComplet_arb;
         $nom = $request->nom;
         $prenom = $request->prenom;
         $ppr = $request->n_som;
@@ -27,7 +28,7 @@ class PdfchefDepartementController extends Controller
         }
         
         // Récupérer les informations de l'utilisateur depuis la base de données
-        $data = Personnel::where('ppr', $ppr)->first();
+        // $data = Personnel::where('ppr', $ppr)->first();
         // Déterminer le chemin du fichier PDF en fonction du grade de l'utilisateur
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";
@@ -41,7 +42,7 @@ class PdfchefDepartementController extends Controller
         $pdf->useTemplate($tplIdx);
         $pdf->SetFont('freeserif', '', 12);
         $pdf->SetXY(84, 88); 
-        $pdf->Cell(100, 10, "$nom", 0, 1, 'L');
+        $pdf->Cell(100, 10, "$nomComplet_arb", 0, 1, 'L');
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
         $pdf->Output($cheminNouveauFichier, 'F');
         // Télécharger le nouveau fichier PDF

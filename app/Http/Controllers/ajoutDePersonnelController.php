@@ -19,8 +19,9 @@ class ajoutDePersonnelController extends Controller
 public function store(Request $request){
     // Règles de validation
     $validated = $request->validate([
-        'nom' => 'required|max:7',
+        'nom' => 'required',
         'prenom' => 'required',
+        'nomComplet_arb' => 'required',
         'ppr' => 'required',
         'status' => 'required',
         'sexe' => 'required',
@@ -39,6 +40,7 @@ public function store(Request $request){
         'nom.required' => 'Ce champ est obligatoire.',
         'nom.max' => 'Le champ nom ne doit pas dépasser 7 caractères.',
         'prenom.required' => 'Ce champ est obligatoire.',
+        'nomComplet_arb.required' => 'Ce champ est obligatoire.',
         'ppr.required' => 'Ce champ est obligatoire.',
         'status.required' => 'Ce champ est obligatoire.',
         'sexe.required' => 'Ce champ est obligatoire.',
@@ -54,15 +56,14 @@ public function store(Request $request){
         'dep.required' => 'Ce champ est obligatoire.',
         'diplome.required' => 'Ce champ est obligatoire.',
         'specialite.required' => 'Ce champ est obligatoire.',
-        'echelle.required' => 'Ce champ est obligatoire.',
-        'echlon.required' => 'Ce champ est obligatoire.',
-        'etat.required' => 'Ce champ est obligatoire.',
+        'profession.required' => 'Ce champ est obligatoire.',
     ]);
 
     // Insertion des données
     Personnel::create([
         'nom' => $validated['nom'],
         'prenom' => $validated['prenom'],
+        'nomComplet_arb' => $validated['nomComplet_arb'],
         'ppr' => $validated['ppr'],
         'status' => $validated['status'],
         'sexe' => $validated['sexe'],
@@ -74,9 +75,7 @@ public function store(Request $request){
         'id_dep' => $validated['dep'],
         'id_diplome' => $validated['diplome'],
         'id_specialite' => $validated['specialite'],
-        'echelle' => $validated['echelle'],
-        'echlon' =>  $validated['echlon'],
-        'etat' => $validated['etat'],
+        'profession' => $validated['profession'],
     ]);
 
     return redirect()->route('store')->with('success', 'Données insérées avec succès!');

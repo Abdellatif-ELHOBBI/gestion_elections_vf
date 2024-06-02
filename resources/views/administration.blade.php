@@ -61,20 +61,21 @@
                                 <h2 class="mb-4">Liste de Personnels</h2>
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="departement" class="form-label">Département</label>
+                                        <label for="departement" class="form-label">Status</label>
                                         <select class="form-select filter-select" data-filter-type="9">
-                                            <option value="all">Tous les départements</option>
+                                            <option value="all">Tous les status</option>
                                             <option value="Mecatronique">Mecatronique</option>
                                             <option value="Gestion">Gestion</option>
                                         </select>
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="diplome" class="form-label">Diplôme</label>
-                                        <select class="form-select filter-select" data-filter-type="10">
+                                        <label for="diplome" class="form-label">Le dérnier delai des élections</label>
+                                        <input class="form-select filter-select" data-filter-type="10" type="text">
+                                        {{-- <select class="form-select filter-select" data-filter-type="10">
                                             <option value="all">Tous les diplômes</option>
                                             <option value="Doctorat">Doctorat</option>
                                             <option value="DTS">DTS</option>
-                                        </select>
+                                        </select> --}}
                                     </div>
                                 </div>
                             </div>
@@ -85,6 +86,7 @@
                                             <tr>
                                                 <th class="text-nowrap align-middle">Nom</th>
                                                 <th class="text-nowrap align-middle">Prénom</th>
+                                                <th class="text-nowrap align-middle">Nom Complet Arb</th>
                                                 <th class="text-nowrap align-middle">PPR</th>
                                                 <th class="text-nowrap align-middle">Sexe</th>
                                                 <th class="text-nowrap align-middle">Date de Naissance</th>
@@ -103,6 +105,7 @@
                                                 <tr>
                                                     <td class="align-middle">{{ $data->nom }}</td>
                                                     <td class="align-middle">{{ $data->prenom }}</td>
+                                                    <td class="align-middle">{{ $data->nomComplet_arb }}</td>
                                                     <td class="align-middle">{{ $data->ppr }}</td>
                                                     <td class="align-middle">{{ $data->sexe }}</td>
                                                     <td class="align-middle">{{ $data->datenaisf }}</td>
@@ -135,6 +138,10 @@
                                                                                 <div class="form-group">
                                                                                     <label for="prenom">Prénom</label>
                                                                                     <input type="text" class="form-control" id="prenom" name="prenom">
+                                                                                </div>
+                                                                                <div class="form-group">
+                                                                                    <label for="prenom">Nom Complet Arb</label>
+                                                                                    <input type="text" class="form-control" id="nomComplet_arb" name="prenom">
                                                                                 </div>
                                                                                 <div class="form-group">
                                                                                     <label for="ppr">PPR</label>

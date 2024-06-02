@@ -38,6 +38,7 @@ class administrationController extends Controller
         
         $user->nom = $request->input('nom');
         $user->prenom = $request->input('prenom');
+        $user->nomComplet_arb = $request->input('nomComplet_arb');
         $user->ppr = $request->input('ppr');
         $user->sexe = $request->input('sexe');
         $user->datenaisf = $request->input('date_naissance');

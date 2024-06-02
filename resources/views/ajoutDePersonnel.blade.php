@@ -74,9 +74,9 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
-                        <label>ppr</label>
-                        <input class="form-control" type="text" name="ppr">
-                        @error('ppr')
+                        <label>Nom Complet Arb</label>
+                        <input class="form-control" type="text" name="nomComplet_arb">
+                        @error('nomComplet_arb')
                 <div>{{ $message }}</div>
             @enderror
                     </div>
@@ -85,9 +85,9 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="form-group">
-                        <label>Statut</label>
-                        <input class="form-control" type="text" name="status">
-                        @error('status')
+                        <label>ppr</label>
+                        <input class="form-control" type="text" name="ppr">
+                        @error('ppr')
                 <div>{{ $message }}</div>
             @enderror
                     </div>
@@ -158,8 +158,11 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="form-group">
-                        <label>Échelle</label>
-                        <input class="form-control" type="text" name="echelle">
+                        <label>Statut</label>
+                        <input class="form-control" type="text" name="status">
+                        @error('status')
+                <div>{{ $message }}</div>
+            @enderror
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -184,8 +187,8 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="form-group">
-                        <label>État</label>
-                        <input class="form-control" type="text" name="etat">
+                        <label>Profession</label>
+                        <input class="form-control" type="text" name="profession">
                     </div>
                 </div>
                 <div class="col-md-4">
