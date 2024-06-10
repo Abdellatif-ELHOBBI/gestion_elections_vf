@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('nomComplet_arb');
             $table->string('ppr',7)->unique();
             $table->string('status');
-            $table->date('profession');
+            $table->string('profession');
             $table->string('sexe',1);
             $table->date('datenaisf');
             $table->string('email')->unique();

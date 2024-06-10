@@ -33,9 +33,7 @@ public function store(Request $request){
         'dep' => 'required',
         'diplome' => 'required',
         'specialite' => 'required',
-        'echelle' => 'required',
-        'echlon' => 'required',
-        'etat' => 'required',
+        'profession' => 'required', 
     ], [
         'nom.required' => 'Ce champ est obligatoire.',
         'nom.max' => 'Le champ nom ne doit pas dépasser 7 caractères.',
