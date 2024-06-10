@@ -8,7 +8,6 @@ class PdfCommissionScientifiqueController extends Controller
 {
     public function ajouterInformations(Request $request)
     {
-        $nomComplet_arb = $request->nomComplet_arb;
         $nom = $request->nom;
         $prenom = $request->prenom;
         $ppr = $request->n_som;
@@ -28,6 +27,7 @@ class PdfCommissionScientifiqueController extends Controller
         
         
         $data = Personnel::where('ppr', $ppr)->first();
+        $nomComplet_arb = $data->nomComplet_arb;
         
         $cheminFichier = '';
         $nomFichier = "$nom $prenom.pdf";

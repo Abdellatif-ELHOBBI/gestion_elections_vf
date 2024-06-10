@@ -32,8 +32,10 @@ class Personnel extends Model
     protected $fillable = [
         'nom',
             'prenom',
+            'nomComplet_arb',
             'ppr' ,
             'status' ,
+            'profession',
             'sexe',
             'datenaisf',
             'email' ,
@@ -43,8 +45,5 @@ class Personnel extends Model
             'id_dep' ,
             'id_diplome' ,
             'id_specialite',
-            'echelle' ,
-            'echlon' ,
-            'etat',
     ];
 }

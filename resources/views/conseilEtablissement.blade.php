@@ -249,9 +249,9 @@
             });
         </script>
     @else
-        <div class="alert alert-info" role="alert" style="display: none;">
-            Votre candidature ne pourra pas être soumise car vous n'avez pas les conditions requises.
-        </div>
+    <div class="alert alert-info" role="alert">
+        Votre candidature ne pourra pas être soumise car vous n'avez pas les conditions requises.
+    </div>
     @endif
 
 </body>

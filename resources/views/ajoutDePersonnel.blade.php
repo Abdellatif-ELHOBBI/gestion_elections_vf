@@ -220,5 +220,12 @@
             </div>
         </form>
     </div>
-    
+    <div id="successPopup" class="popup" style="display: none;">
+        <div class="popup-content">
+            <span class="close">&times;</span>
+            <p><strong>Succès!</strong> Personnel ajouter avec succès.
+            </p>
+            <i class='far fa-check-circle' style='font-size:36px'></i>
+        </div>
+    </div>
 </body>
