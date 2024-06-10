@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 use App\Models\Personnel;
 use App\Models\Candidat;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 class ajoutDePersonnelController extends Controller
 {
@@ -57,7 +58,7 @@ public function store(Request $request){
         'profession.required' => 'Ce champ est obligatoire.',
     ]);
 
-    // Insertion des données
+    try {
     Personnel::create([
         'nom' => $validated['nom'],
         'prenom' => $validated['prenom'],
@@ -77,6 +78,16 @@ public function store(Request $request){
     ]);
 
     return redirect()->route('store')->with('success', 'Données insérées avec succès!');
+  } catch (QueryException $e) {
+    if($e->errorInfo[1] == 1062) {
+        // Redirect back with a specific error message
+        return redirect()->back()->with('error', 'Cette adresse email ou ce PPR existe déjà dans la base de données.');
+    }
+    // Log the error
+    \Log::error('Erreur lors de l\'insertion des données: '.$e->getMessage());
+    
+    // Redirect back with a generic error message
+    return redirect()->back()->withErrors(['msg' => 'Une erreur s\'est produite lors de l\'insertion des données. Veuillez réessayer plus tard.']);
 }
-
+}
 }

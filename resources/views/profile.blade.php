@@ -15,28 +15,24 @@
     @if (session('pers'))
         {{ session('pers')->attribut }}
     @endif
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
         <div class="container-fluid">
             <a class="navbar-brand" href="#"><img src="https://estbm.ac.ma/web/img/logo.png" alt="Logo"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Menu
-                        </a>
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">Menu</a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissemnet</a>
-                            </li>
+                            <li><a class="dropdown-item" href="{{ route('conseilEtablissement') }}">Conseil établissement</a></li>
                             <li><a class="dropdown-item" href="{{ route('conseilUniversite') }}">Conseil université</a></li>
-                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">comission scientifique</a>
-                            </li>
+                            <li><a class="dropdown-item" href="{{ route('commissionScientifique') }}">Commission scientifique</a></li>
                             <li><a class="dropdown-item" href="{{ route('chefDepartement') }}">Chefs départements</a></li>
                             <li><a class="dropdown-item" href="{{ route('listeDesDemandes') }}">Liste des demandes</a></li>
                         </ul>
@@ -54,37 +50,31 @@
         </div>
     </nav>
     <!-- End Navbar -->
+
     <!-- Content -->
-    <div class="container bootstrap snippets bootdey">
+    <div class="container my-5 d-flex justify-content-center">
         <div class="col-md-8">
-            <div class="panel panel-white profile-widget panel-shadow">
+            <div class="card profile-widget">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="image-container bg2">
-                            <?php
-if ($pers->sexe == 'M') {
-    ?>
-                            <img src="https://static.vecteezy.com/system/resources/previews/024/183/502/original/male-avatar-portrait-of-a-young-man-with-a-beard-illustration-of-male-character-in-modern-color-style-vector.jpg"
-                                class="avatar" alt="avatar">
-                            <?php
-} elseif ($pers->sexe == 'F') {
-    ?>
-                            <img src="https://www.svgrepo.com/show/382099/female-avatar-girl-face-woman-user-2.svg"
-                                class="avatar" alt="avatar">
-                            <?php
-}
-?>
+                    <div class="col-12">
+                        <div class="image-container bg-cover bg2">
+                            @if ($pers->sexe == 'M')
+                                <img src="https://static.vecteezy.com/system/resources/previews/024/183/502/original/male-avatar-portrait-of-a-young-man-with-a-beard-illustration-of-male-character-in-modern-color-style-vector.jpg"
+                                    class="avatar" alt="avatar">
+                            @elseif ($pers->sexe == 'F')
+                                <img src="https://www.svgrepo.com/show/382099/female-avatar-girl-face-woman-user-2.svg"
+                                    class="avatar" alt="avatar">
+                            @endif
                         </div>
                     </div>
-                    <div class="col-sm-12">
-                        <div class="details">
-                            <h4>{{ $pers->prenom }} {{ $pers->nom }} <i class="fa fa-sheild"></i></h4>
+                    <div class="col-12">
+                        <div class="details text-center">
+                            <h4>{{ $pers->prenom }} {{ $pers->nom }} </h4>
                             <div><strong>Grade:</strong> {{ $pers->grade->libelle }}</div>
                             <div><strong>PPR:</strong> {{ $pers->ppr }}</div>
                             <div><strong>Email:</strong> {{ $pers->email }}</div>
-                            <div><strong>Département:</strong> {{ $pers->dep->libelle }}, <strong>Spécialité:</strong>
-                                {{ $pers->specialite->libelle }}</div>
-                            <div class="mg-top-10">
+                            <div><strong>Département:</strong> {{ $pers->dep->libelle }}, <strong>Spécialité:</strong> {{ $pers->specialite->libelle }}</div>
+                            <div class="mt-3">
                                 <strong>Date de Naissance:</strong> {{ $pers->datenaisf }}
                             </div>
                         </div>
@@ -93,6 +83,7 @@ if ($pers->sexe == 'M') {
             </div>
         </div>
     </div>
+
     <!-- End Content -->
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
@@ -100,6 +91,7 @@ if ($pers->sexe == 'M') {
 </body>
 
 </html>
+
 {{-- <!DOCTYPE html>
 <html lang="en">
 <head>
