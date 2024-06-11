@@ -183,7 +183,7 @@
                                                                                 <input type="text"
                                                                                     class="form-control"
                                                                                     id="nomComplet_arb"
-                                                                                    name="prenom">
+                                                                                    name="nomComplet_arb">
                                                                             </div>
                                                                             <div class="form-group">
                                                                                 <label for="ppr">PPR</label>
