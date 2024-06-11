@@ -9,6 +9,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/administrationStyle.css') }}">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -60,28 +65,35 @@
                             <div class="card-title">
                                 <h2 class="mb-4">Liste de Personnels</h2>
                                 <div class="row">
-                                    <div class="col-md-6 mb-3">
+                                    <label for="professionFilter">Filtrer par profession :</label>
+                                    <select id="professionFilter" onchange="filterTable()">
+                                        <option value="">Tous</option>
+                                        <option value="Professeur">Professeur</option>
+                                        <option value="Administrateur">Administrateur</option>
+                                        <option value="Secrétaire général">Secrétaire Général</option>
+                                    </select>
+                                    {{-- <div class="col-md-6 mb-3">
                                         <label for="departement" class="form-label">Status</label>
                                         <select class="form-select filter-select" data-filter-type="9">
                                             <option value="all">Tous les status</option>
                                             <option value="Mecatronique">Mecatronique</option>
                                             <option value="Gestion">Gestion</option>
                                         </select>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
+                                    </div> --}}
+                                    {{-- <div class="col-md-6 mb-3">
                                         <label for="diplome" class="form-label">Le dérnier delai des élections</label>
                                         <input class="form-select filter-select" data-filter-type="10" type="text">
-                                        {{-- <select class="form-select filter-select" data-filter-type="10">
+                                        <select class="form-select filter-select" data-filter-type="10">
                                             <option value="all">Tous les diplômes</option>
                                             <option value="Doctorat">Doctorat</option>
                                             <option value="DTS">DTS</option>
-                                        </select> --}}
-                                    </div>
+                                        </select>
+                                    </div> --}}
                                 </div>
                             </div>
                             <div class="e-table">
                                 <div class="table-responsive mt-4">
-                                    <table id="table-personnels" class="table table-striped table-bordered">
+                                    <table id="dataTable" class="table table-striped table-bordered">
                                         <thead class="table-light">
                                             <tr>
                                                 <th class="text-nowrap align-middle">Nom</th>
@@ -97,6 +109,7 @@
                                                 <th class="text-nowrap align-middle">Département</th>
                                                 <th class="text-nowrap align-middle">Diplôme</th>
                                                 <th class="text-nowrap align-middle">Spécialité</th>
+                                                <th class="text-nowrap align-middle">Profession</th>
                                                 <th class="text-nowrap align-middle">Actions</th>
                                             </tr>
                                         </thead>
@@ -116,101 +129,156 @@
                                                     <td class="align-middle">{{ $data->dep->libelle }}</td>
                                                     <td class="align-middle">{{ $data->diplome->libelle }}</td>
                                                     <td class="align-middle">{{ $data->specialite->libelle }}</td>
+                                                    <td class="align-middle profession">{{ $data->profession }}</td>
                                                     <td class="text-center">
                                                         <button type="button" class="btn btn-primary editBtn"
                                                             data-id="{{ $data->id }}">Editer</button>
-                                                            <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
-                                                                <div class="modal-dialog">
-                                                                    <div class="modal-content">
-                                                                        <div class="modal-header">
-                                                                            <h5 class="modal-title" id="editModalLabel">Edit User</h5>
-                                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                                        </div>
-                                                                        <form id="editForm" action="" method="POST"> 
-                                                                            @csrf
-                                                                            {{-- @method('PUT') --}}
-                                                                            <div class="modal-body">
-                                                                                <input type="hidden" name="user_id" id="user_id" value="">
-                                                                                <div class="form-group">
-                                                                                    <label for="nom">Nom</label>
-                                                                                    <input type="text" class="form-control" id="nom" name="nom"> 
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="prenom">Prénom</label>
-                                                                                    <input type="text" class="form-control" id="prenom" name="prenom">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="prenom">Nom Complet Arb</label>
-                                                                                    <input type="text" class="form-control" id="nomComplet_arb" name="prenom">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="ppr">PPR</label>
-                                                                                    <input type="text" class="form-control" id="ppr" name="ppr">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="sexe">Sexe</label>
-                                                                                    <select class="form-select" id="sexe" name="sexe">
-                                                                                        <option value="M">Masculin</option>
-                                                                                        <option value="F">Féminin</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="date_naissance">Date Naissance</label>
-                                                                                    <input type="date" class="form-control" id="date_naissance" name="date_naissance">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="email">Email</label>
-                                                                                    <input type="email" class="form-control" id="email" name="email">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="date_recrutement_estbm">Date de recrutement ESTBM</label>
-                                                                                    <input type="date" class="form-control" id="date_recrutement_estbm" name="date_recrutement_estbm">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="grade">Grade</label>
-                                                                                    <select class="form-select" id="grade" name="grade">
-                                                                                        <option value="1">PA</option>
-                                                                                        <option value="2">PH</option>
-                                                                                        <option value="3">PES</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="date_recrutement_minister">Date de recrutement Minister</label>
-                                                                                    <input type="date" class="form-control" id="date_recrutement_minister" name="date_recrutement_minister">
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="departement">Département</label>
-                                                                                    <select id="departement" name="departement" class="form-control">
-                                                                                        <option value="1">Informatique</option>
-                                                                                        <option value="2">Procédés</option>
-                                                                                        <option value="3">Gestion</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="diplome">Diplôme</label>
-                                                                                    <select id="diplome" name="diplome" class="form-control">
-                                                                                        <option value="1">Doctorat</option>
-                                                                                        <option value="2">DTS</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                                <div class="form-group">
-                                                                                    <label for="specialite">Spécialité</label>
-                                                                                    <select id="specialite" name="specialite" class="form-control">
-                                                                                        <option value="1">Informatique</option>
-                                                                                        <option value="2">Gestion</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                            </div>
-                                                                            <div class="modal-footer">
-                                                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                                                <button type="submit" class="btn btn-primary">Save changes</button>
-                                                                            </div>
-                                                                            <input type="hidden" id="deleteUserId" name="deleteUserId">
-                                                                        </form>
+                                                        <div class="modal fade" id="editModal" tabindex="-1"
+                                                            aria-labelledby="editModalLabel" aria-hidden="true">
+                                                            <div class="modal-dialog">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title" id="editModalLabel">
+                                                                            Edit User</h5>
+                                                                        <button type="button" class="btn-close"
+                                                                            data-bs-dismiss="modal"
+                                                                            aria-label="Close"></button>
                                                                     </div>
+                                                                    <form id="editForm" action=""
+                                                                        method="POST">
+                                                                        @csrf
+                                                                        {{-- @method('PUT') --}}
+                                                                        <div class="modal-body">
+                                                                            <input type="hidden" name="user_id"
+                                                                                id="user_id" value="">
+                                                                            <div class="form-group">
+                                                                                <label for="nom">Nom</label>
+                                                                                <input type="text"
+                                                                                    class="form-control"
+                                                                                    id="nom" name="nom">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="prenom">Prénom</label>
+                                                                                <input type="text"
+                                                                                    class="form-control"
+                                                                                    id="prenom" name="prenom">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="prenom">Nom Complet
+                                                                                    Arb</label>
+                                                                                <input type="text"
+                                                                                    class="form-control"
+                                                                                    id="nomComplet_arb"
+                                                                                    name="prenom">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="ppr">PPR</label>
+                                                                                <input type="text"
+                                                                                    class="form-control"
+                                                                                    id="ppr" name="ppr">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="sexe">Sexe</label>
+                                                                                <select class="form-select"
+                                                                                    id="sexe" name="sexe">
+                                                                                    <option value="M">Masculin
+                                                                                    </option>
+                                                                                    <option value="F">Féminin
+                                                                                    </option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="date_naissance">Date
+                                                                                    Naissance</label>
+                                                                                <input type="date"
+                                                                                    class="form-control"
+                                                                                    id="date_naissance"
+                                                                                    name="date_naissance">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="email">Email</label>
+                                                                                <input type="email"
+                                                                                    class="form-control"
+                                                                                    id="email" name="email">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label
+                                                                                    for="date_recrutement_estbm">Date
+                                                                                    de recrutement ESTBM</label>
+                                                                                <input type="date"
+                                                                                    class="form-control"
+                                                                                    id="date_recrutement_estbm"
+                                                                                    name="date_recrutement_estbm">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="grade">Grade</label>
+                                                                                <select class="form-select"
+                                                                                    id="grade" name="grade">
+                                                                                    <option value="1">PA</option>
+                                                                                    <option value="2">PH</option>
+                                                                                    <option value="3">PES</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label
+                                                                                    for="date_recrutement_minister">Date
+                                                                                    de recrutement Minister</label>
+                                                                                <input type="date"
+                                                                                    class="form-control"
+                                                                                    id="date_recrutement_minister"
+                                                                                    name="date_recrutement_minister">
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label
+                                                                                    for="departement">Département</label>
+                                                                                <select id="departement"
+                                                                                    name="departement"
+                                                                                    class="form-control">
+                                                                                    <option value="1">Informatique
+                                                                                    </option>
+                                                                                    <option value="2">Procédés
+                                                                                    </option>
+                                                                                    <option value="3">Gestion
+                                                                                    </option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label for="diplome">Diplôme</label>
+                                                                                <select id="diplome" name="diplome"
+                                                                                    class="form-control">
+                                                                                    <option value="1">Doctorat
+                                                                                    </option>
+                                                                                    <option value="2">DTS</option>
+                                                                                </select>
+                                                                            </div>
+                                                                            <div class="form-group">
+                                                                                <label
+                                                                                    for="specialite">Spécialité</label>
+                                                                                <select id="specialite"
+                                                                                    name="specialite"
+                                                                                    class="form-control">
+                                                                                    <option value="1">Informatique
+                                                                                    </option>
+                                                                                    <option value="2">Gestion
+                                                                                    </option>
+                                                                                </select>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                            <button type="button"
+                                                                                class="btn btn-secondary"
+                                                                                data-bs-dismiss="modal">Close</button>
+                                                                            <button type="submit"
+                                                                                class="btn btn-primary">Save
+                                                                                changes</button>
+                                                                        </div>
+                                                                        <input type="hidden" id="deleteUserId"
+                                                                            name="deleteUserId">
+                                                                    </form>
                                                                 </div>
                                                             </div>
-                                                            
+                                                        </div>
+
                                                         <button onclick="showDeletePopup('{{ $data->id }}')"
                                                             class="btn btn-danger">Supprimer</button>
                                                         <div class="popup" id="popup">
@@ -252,77 +320,100 @@
         </div>
     </div>
 
+    {{-- filtrer --}}
+    <script>
+        function filterTable() {
+            // Récupérer la valeur du filtre sélectionné
+            const filter = document.getElementById('professionFilter').value;
+
+            // Récupérer toutes les lignes de la table
+            const rows = document.querySelectorAll('#dataTable tbody tr');
+
+            rows.forEach(row => {
+                // Récupérer la cellule de la profession
+                const professionCell = row.querySelector('.profession');
+                const profession = professionCell.textContent.trim();
+
+                // Afficher ou masquer la ligne en fonction de la profession
+                if (filter === "" || profession === filter) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+
     <!-- Edit Modal -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      $(document).ready(function() {
-    $('.editBtn').on('click', function() {
-        var userId = $(this).data('id'); // Get the user ID from the button's data-id attribute
-        var row = $(this).closest('tr');
-        var nom = row.find('td:eq(0)').text().trim();
-        var prenom = row.find('td:eq(1)').text().trim();
-        var ppr = row.find('td:eq(2)').text().trim();
-        var sexe = row.find('td:eq(3)').text().trim();
-        var dateNaissance = row.find('td:eq(4)').text().trim();
-        var email = row.find('td:eq(5)').text().trim();
-        var dateRecEstbm = row.find('td:eq(6)').text().trim();
-        var grade = row.find('td:eq(7)').text().trim();
-        var dateRecMinister = row.find('td:eq(8)').text().trim();
-        var departement = row.find('td:eq(9)').text().trim();
-        var diplome = row.find('td:eq(10)').text().trim();
-        var specialite = row.find('td:eq(11)').text().trim();
-        
-        // Set the values of the form fields
-        $('#user_id').val(userId);
-        $('#nom').val(nom);
-        $('#prenom').val(prenom);
-        $('#ppr').val(ppr);
-        $('#sexe').val(sexe);
-        $('#date_naissance').val(dateNaissance);
-        $('#email').val(email);
-        $('#date_recrutement_estbm').val(dateRecEstbm);
-        
-        // Set the selected value for grade
-        $('#grade option').each(function() {
-            if($(this).text().trim() === grade) {
-                $(this).prop('selected', true);
-            }
-        });
-        
-        $('#date_recrutement_minister').val(dateRecMinister);
-        
-        // Set the selected value for departement
-        $('#departement option').each(function() {
-            if($(this).text().trim() === departement) {
-                $(this).prop('selected', true);
-            }
-        });
-        
-        // Set the selected value for diplome
-        $('#diplome option').each(function() {
-            if($(this).text().trim() === diplome) {
-                $(this).prop('selected', true);
-            }
-        });
-        
-        // Set the selected value for specialite
-        $('#specialite option').each(function() {
-            if($(this).text().trim() === specialite) {
-                $(this).prop('selected', true);
-            }
-        });
+        $(document).ready(function() {
+            $('.editBtn').on('click', function() {
+                var userId = $(this).data('id'); // Get the user ID from the button's data-id attribute
+                var row = $(this).closest('tr');
+                var nom = row.find('td:eq(0)').text().trim();
+                var prenom = row.find('td:eq(1)').text().trim();
+                var ppr = row.find('td:eq(2)').text().trim();
+                var sexe = row.find('td:eq(3)').text().trim();
+                var dateNaissance = row.find('td:eq(4)').text().trim();
+                var email = row.find('td:eq(5)').text().trim();
+                var dateRecEstbm = row.find('td:eq(6)').text().trim();
+                var grade = row.find('td:eq(7)').text().trim();
+                var dateRecMinister = row.find('td:eq(8)').text().trim();
+                var departement = row.find('td:eq(9)').text().trim();
+                var diplome = row.find('td:eq(10)').text().trim();
+                var specialite = row.find('td:eq(11)').text().trim();
 
-        // Update the form action URL dynamically
-        var actionUrl = "{{ url('/update') }}/" + userId;
-        $('#editForm').attr('action', actionUrl);
-        
-        // Show the corresponding modal
-        $('#editModal').modal('show'); 
-    });
-});
+                // Set the values of the form fields
+                $('#user_id').val(userId);
+                $('#nom').val(nom);
+                $('#prenom').val(prenom);
+                $('#ppr').val(ppr);
+                $('#sexe').val(sexe);
+                $('#date_naissance').val(dateNaissance);
+                $('#email').val(email);
+                $('#date_recrutement_estbm').val(dateRecEstbm);
 
+                // Set the selected value for grade
+                $('#grade option').each(function() {
+                    if ($(this).text().trim() === grade) {
+                        $(this).prop('selected', true);
+                    }
+                });
+
+                $('#date_recrutement_minister').val(dateRecMinister);
+
+                // Set the selected value for departement
+                $('#departement option').each(function() {
+                    if ($(this).text().trim() === departement) {
+                        $(this).prop('selected', true);
+                    }
+                });
+
+                // Set the selected value for diplome
+                $('#diplome option').each(function() {
+                    if ($(this).text().trim() === diplome) {
+                        $(this).prop('selected', true);
+                    }
+                });
+
+                // Set the selected value for specialite
+                $('#specialite option').each(function() {
+                    if ($(this).text().trim() === specialite) {
+                        $(this).prop('selected', true);
+                    }
+                });
+
+                // Update the form action URL dynamically
+                var actionUrl = "{{ url('/update') }}/" + userId;
+                $('#editForm').attr('action', actionUrl);
+
+                // Show the corresponding modal
+                $('#editModal').modal('show');
+            });
+        });
     </script>
     <script>
         function showDeletePopup(userId) {
@@ -338,51 +429,6 @@
             var userId = document.getElementById('deleteUserId').value;
             window.location.href = '{{ url('delete') }}/' + userId; // Use url() to generate the correct URL
         }
-    </script>
-    <script>
-        $(document).ready(function() {
-            // Fonction de tri générique
-            $('.sort-btn').on('click', function() {
-                var column = $(this).data('column');
-                var table = $('#table-personnels');
-                var rows = table.find('tr:gt(0)').toArray().sort(comparer(column));
-                this.asc = !this.asc;
-                if (!this.asc) {
-                    rows = rows.reverse();
-                }
-                for (var i = 0; i < rows.length; i++) {
-                    table.append(rows[i]);
-                }
-            });
-            // Fonction de comparaison générique pour le tri par colonne
-            function comparer(column) {
-                return function(a, b) {
-                    var valA = $(a).find('td:eq(' + column + ')').text().toUpperCase();
-                    var valB = $(b).find('td:eq(' + column + ')').text().toUpperCase();
-                    if (valA < valB) {
-                        return -1;
-                    }
-                    if (valA > valB) {
-                        return 1;
-                    }
-                    return 0;
-                };
-            }
-            // Fonction de filtrage par département et par diplôme
-            $('.filter-select').on('change', function() {
-                var filterType = $(this).data('filter-type');
-                var filterValue = $(this).val();
-                var table = $('#table-personnels');
-                table.find('tr').each(function() {
-                    var currentData = $(this).find('td:eq(' + filterType + ')').text().trim();
-                    if (filterValue === 'all' || currentData === filterValue) {
-                        $(this).show();
-                    } else {
-                        $(this).hide();
-                    }
-                });
-            });
-        });
     </script>
 </body>
 
