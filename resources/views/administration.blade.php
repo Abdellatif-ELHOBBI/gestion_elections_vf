@@ -369,21 +369,23 @@
                 var row = $(this).closest('tr');
                 var nom = row.find('td:eq(0)').text().trim();
                 var prenom = row.find('td:eq(1)').text().trim();
-                var ppr = row.find('td:eq(2)').text().trim();
-                var sexe = row.find('td:eq(3)').text().trim();
-                var dateNaissance = row.find('td:eq(4)').text().trim();
-                var email = row.find('td:eq(5)').text().trim();
-                var dateRecEstbm = row.find('td:eq(6)').text().trim();
-                var grade = row.find('td:eq(7)').text().trim();
-                var dateRecMinister = row.find('td:eq(8)').text().trim();
-                var departement = row.find('td:eq(9)').text().trim();
-                var diplome = row.find('td:eq(10)').text().trim();
-                var specialite = row.find('td:eq(11)').text().trim();
+                var nomComplet_arb = row.find('td:eq(2)').text().trim();
+                var ppr = row.find('td:eq(3)').text().trim();
+                var sexe = row.find('td:eq(4)').text().trim();
+                var dateNaissance = row.find('td:eq(5)').text().trim();
+                var email = row.find('td:eq(6)').text().trim();
+                var dateRecEstbm = row.find('td:eq(7)').text().trim();
+                var grade = row.find('td:eq(8)').text().trim();
+                var dateRecMinister = row.find('td:eq(9)').text().trim();
+                var departement = row.find('td:eq(10)').text().trim();
+                var diplome = row.find('td:eq(11)').text().trim();
+                var specialite = row.find('td:eq(12)').text().trim();
 
                 // Set the values of the form fields
                 $('#user_id').val(userId);
                 $('#nom').val(nom);
                 $('#prenom').val(prenom);
+                $('#nomComplet_arb').val(nomComplet_arb);
                 $('#ppr').val(ppr);
                 $('#sexe').val(sexe);
                 $('#date_naissance').val(dateNaissance);
