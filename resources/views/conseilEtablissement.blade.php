@@ -117,14 +117,13 @@
         @elseif($datas->etat == 'En_attente')
         <div class="wrap">
             <div class="modal js-modal">
-                <div class="modal-image" style="box-shadow: 0 0 0 2px #48DB71;">
-                    <svg viewBox="0 0 50 50" style="fill:#48DB71">
-                        <circle cx="25" cy="25" r="20" stroke="#48DB71" stroke-width="5" fill="none"/>
-                        <path d="M25 5 A20 20 0 0 1 45 25" stroke="#48DB71" stroke-width="5" fill="none"/>
+                <div class="modal-image" style="box-shadow: 0 0 0 2px #ffcc00;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                        <path fill="#ffcc00" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-2h-2v2zm0-4h2V7h-2v6z"/>
                     </svg>
                 </div>
                 <h1></h1>
-                <p>votre demande est en attente</p>
+                <p>Votre demande est en attente</p>
             </div>
         </div>
         
