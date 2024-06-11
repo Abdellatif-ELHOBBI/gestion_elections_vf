@@ -126,10 +126,6 @@
                 <p>Votre demande est en attente</p>
             </div>
         </div>
-        
-            <?php
-            exit();
-            ?>
         @endif
     @endif
     @if (

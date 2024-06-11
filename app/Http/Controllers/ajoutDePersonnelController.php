@@ -84,10 +84,10 @@ public function store(Request $request){
         return redirect()->back()->with('error', 'Cette adresse email ou ce PPR existe déjà dans la base de données.');
     }
     // Log the error
-    \Log::error('Erreur lors de l\'insertion des données: '.$e->getMessage());
+    // \Log::error('Erreur lors de l\'insertion des données: '.$e->getMessage());
     
     // Redirect back with a generic error message
-    return redirect()->back()->withErrors(['msg' => 'Une erreur s\'est produite lors de l\'insertion des données. Veuillez réessayer plus tard.']);
+    return redirect()->back()->withErrors(['msg' => 'Cette adresse email ou ce PPR existe déjà dans la base de données.']);
 }
 }
 }

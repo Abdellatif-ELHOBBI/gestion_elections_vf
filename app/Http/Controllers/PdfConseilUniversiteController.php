@@ -53,7 +53,7 @@ class PdfConseilUniversiteController extends Controller
         $pdf->addPage();
         $pdf->useTemplate($tplIdx);
         $pdf->SetFont('freeserif', '', 12);
-        $pdf->SetXY(89, 97); 
+        $pdf->SetXY(80, 97); 
         $pdf->Cell(100, 10, "$nomComplet_arb", 0, 1, 'L');
         $cheminNouveauFichier = storage_path('app/public/pdf/') . $nomFichier;
         $pdf->Output($cheminNouveauFichier, 'F');

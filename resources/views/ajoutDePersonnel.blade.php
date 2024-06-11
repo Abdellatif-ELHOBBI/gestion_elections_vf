@@ -99,6 +99,7 @@
                             <option value="1">PA</option>
                             <option value="2">PH</option>
                             <option value="3">PES</option>
+                            <option value="4">Technicienne 3ème Grade</option>
                         </select>
                         @error('grade')
                 <div>{{ $message }}</div>
@@ -109,9 +110,11 @@
                     <div class="form-group">
                         <label for="id-diplome">Diplôme</label>
                         <select name="diplome" class="form-control">
-                            <option value="1">Doctorat</option>
-                            <option value="2">DTS</option>
-                            <option value="3">Master</option>
+                            <option value="1">DTS</option>
+                            <option value="2">Doctorat</option>
+                            <option value="3">Master spécialisé</option>
+                            <option value="4">Licence professionnelle</option>
+                            <option value="5">Technicienne specialisé</option>
                         </select>
                         @error('diplome')
                 <div>{{ $message }}</div>
@@ -124,9 +127,16 @@
                     <div class="form-group">
                         <label for="id-specialite">Spécialité</label>
                         <select name="specialite" class="form-control">
-                            <option value="1">PA</option>
-                            <option value="2">PH</option>
-                            <option value="3">PES</option>
+                            <option value="1">Developpement informatique</option>
+                            <option value="2">Agro industrie</option>
+                            <option value="3">Biotechnologie</option>
+                            <option value="4">Informatique</option>
+                            <option value="5">Gestion Informatisée des Entreprises</option>
+                            <option value="6">Management des organisations</option>
+                            <option value="7">Anglais</option>
+                            <option value="8">Informatique de Gestion</option>
+                            <option value="9">Génie Industriel</option>
+                            <option value="10">Mécanique des fluides, Energétique et Environnement</option>
                         </select>
                         @error('specialite')
                 <div>{{ $message }}</div>
@@ -137,8 +147,18 @@
                     <div class="form-group">
                         <label for="id-dep">Département</label>
                         <select name="dep" class="form-control">
-                            <option value="1">Info</option>
-                            <option value="2">Mécatronique</option>
+                            <option value="1">Informatique et Tecgniques de Gestion</option>
+                            <option value="2">Scolarité</option>
+                            <option value="3">Tech-LABO</option>
+                            <option value="4">Genie des procedes</option>
+                            <option value="5">GESTION & LOGISTIQUE</option>
+                            <option value="6">Partenariat</option>
+                            <option value="7">Service Informatique</option>
+                            <option value="8">Mécatronique</option>
+                            <option value="9">Secretariat de la Direction </option>
+                            <option value="10">Bibliothèque</option>
+                            <option value="11">Service intendance</option>
+                            <option value="12">Atelier</option>
                         </select>
                         @error('dep')
                 <div>{{ $message }}</div>
